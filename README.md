@@ -1,95 +1,687 @@
-# Lime Gym · Gym Equipment Maintenance Prioritization System
+<div align="center">
 
-CCDATRCL Data Structures and Algorithms · Section ITE-201 · Java (custom data structures, MySQL) + web UI (HTML/CSS/JS)
+<img src="https://capsule-render.vercel.app/api?type=waving&color=9ACD32&height=180&section=header&text=LIME%20GYM&fontSize=55&fontColor=101010&fontAlignY=38" width="100%"/>
 
-A system that lets gym staff register, search and delete equipment, flag broken machines, and always service the most urgent one first. Flagged equipment waits in a FIFO queue, then a max-heap ranks it by **priority = severity × 10,000 + usage count**. Every service is logged to a linked-list history. The floor plan is a graph, so BFS gives the technician the fewest-hop route.
+# Gym Equipment Maintenance Prioritization System
 
-## Team
+**An equipment management and maintenance prioritization system powered by custom data structures and algorithms.**
 
-Jay Mark Lampa · Krissy Gomez · Kahlil Mendoza · Rhobe Arkin Ipac · John Benedict Jesalva
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-## Project layout
+![Project Type](https://img.shields.io/badge/Project-Academic-9ACD32?style=flat-square)
+![Dataset](https://img.shields.io/badge/Dataset-5%2C000_Records-9ACD32?style=flat-square)
+![Architecture](https://img.shields.io/badge/Architecture-Client_Server-9ACD32?style=flat-square)
+![Security](https://img.shields.io/badge/Security-Role_Based_Access-9ACD32?style=flat-square)
 
+**National University Clark**
+
+CCDATRCL — Data Structures and Algorithms | ITE-201
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Project Objectives](#project-objectives)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Maintenance Workflow](#maintenance-workflow)
+- [Data Structures and Algorithms](#data-structures-and-algorithms)
+- [Application Modules](#application-modules)
+- [Accounts and Access Control](#accounts-and-access-control)
+- [Security Implementation](#security-implementation)
+- [Database Design](#database-design)
+- [Performance Benchmarking](#performance-benchmarking)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Environment Configuration](#environment-configuration)
+- [Database Fallback](#database-fallback)
+- [Project Contributors](#project-contributors)
+
+---
+
+## Project Overview
+
+Lime Gym is a full-stack academic project developed for the Data Structures and Algorithms course at National University Clark.
+
+The system provides gym staff with a centralized platform for registering, searching, updating, and deleting equipment, identifying damaged machines, and prioritizing maintenance operations.
+
+Instead of relying on manual maintenance scheduling, the system uses custom data structures and algorithms to determine which equipment requires immediate attention.
+
+Flagged equipment enters a FIFO queue before being transferred into a max-heap, where maintenance priority is calculated using equipment severity and usage count.
+
+Completed maintenance operations are recorded in a linked-list history, while graph traversal algorithms provide navigation routes across the gym floor plan.
+
+---
+
+## Project Objectives
+
+- Apply fundamental data structures and algorithms to a practical management system.
+- Improve equipment organization and maintenance prioritization.
+- Implement efficient searching, sorting, and equipment retrieval.
+- Provide persistent data storage using MySQL.
+- Implement authentication and role-based access control.
+- Evaluate algorithm performance using a dataset of 5,000 equipment records.
+- Provide an accessible browser-based user interface.
+
+---
+
+## Key Features
+
+| Feature | Description |
+|---|---|
+| Equipment Management | Register, search, update, and delete gym equipment |
+| Maintenance Prioritization | Identify urgent equipment using severity and usage count |
+| FIFO Maintenance Queue | Organize newly flagged equipment before prioritization |
+| Max-Heap Scheduling | Retrieve the highest-priority equipment for servicing |
+| Maintenance History | Record completed service operations |
+| Floor Plan Navigation | Generate routes using BFS and DFS |
+| Search and Sorting | Compare searching and sorting algorithms |
+| Database Integration | Store equipment, maintenance records, and user accounts |
+| User Authentication | Protect application access through account-based sign-in |
+| Role-Based Access Control | Separate administrator, staff, and member permissions |
+| Performance Benchmarking | Measure algorithm execution times |
+| Offline Fallback | Load equipment from CSV when MySQL is unavailable |
+
+---
+
+## Technology Stack
+
+### Backend
+
+- Java
+- JDK Built-in HTTP Server
+- Java Database Connectivity (JDBC)
+- Custom Data Structures and Algorithms
+- JSON-based API Responses
+
+### Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+- Fetch API
+
+### Database and Storage
+
+- MySQL
+- MySQL Connector/J
+- CSV Dataset
+- Local File-Based User Repository
+
+### Development Tools
+
+- Visual Studio Code
+- Extension Pack for Java
+- MySQL Workbench
+- Git
+- GitHub
+
+The application uses plain Java without Spring or additional application frameworks.
+
+---
+
+## System Architecture
+
+The system follows a client-server architecture.
+
+The browser communicates with the Java backend through HTTP API requests. The backend processes application operations using custom data structures and communicates with MySQL through JDBC.
+
+```mermaid
+flowchart TD
+    A["Users: Admin, Staff, Member"] --> B["Web Interface: HTML, CSS, JavaScript"]
+    B -->|"HTTP Requests / Fetch API"| C["Java HTTP Web Server"]
+    C --> D["Authentication and Authorization"]
+    D --> E["API Routes"]
+    E --> F["Equipment Store"]
+    E --> G["Maintenance Manager"]
+    E --> H["Gym Floor Plan"]
+    E --> I["User Management"]
+
+    F --> J["Custom Data Structures"]
+    G --> J
+    H --> J
+    I --> J
+
+    F --> K["Database Access Layer"]
+    G --> K
+    I --> K
+
+    K -->|"JDBC"| L[("MySQL Database")]
+    F -.->|"Offline fallback"| M["CSV Dataset"]
+    I -.->|"Offline account storage"| N["Local User Repository"]
+
+    style A fill:#9ACD32,color:#101010
+    style C fill:#9ACD32,color:#101010
+    style J fill:#9ACD32,color:#101010
+    style L fill:#4479A1,color:#ffffff
 ```
-src/
-  model/        Equipment, MaintenanceRecord
-  structures/   CustomQueue, CustomLinkedList, CustomHeap, CustomBST, CustomHashTable, CustomGraph
-  service/      EquipmentStore, MaintenanceManager, GymFloorPlan
-  db/           DatabaseConnector, EquipmentDAO, MaintenanceDAO, UserDAO, DatasetImporter
-  benchmark/    Benchmark
-  auth/         Role, User, UserStore, UserRepository, FileUserRepository, PasswordHasher, SessionManager, LoginThrottle
-  web/          WebServer (sign-in gate), ApiRoutes (every /api address), AuthRoutes (sign in, users), Json
-  Main.java     start here: runs the web server and opens the browser
-web/            the UI: login.html, index.html, css/style.css, js/ (one file per page), img/logo.svg
-data/equipment_dataset.csv   5,000 records
-lib/                         MySQL Connector/J
-schema.sql                   the database tables (the app also creates them)
-db.properties.example        template for your MySQL password
+
+### Application Request Flow
+
+1. A user signs in through the browser interface.
+2. The server validates the user's session and permissions.
+3. The frontend sends an HTTP request using the Fetch API.
+4. API routes execute the appropriate application operations.
+5. Custom data structures process equipment and maintenance information.
+6. Database operations are performed through JDBC when MySQL is connected.
+7. The server returns a JSON response to the browser.
+
+The web server maintains one shared `EquipmentStore` and one shared `MaintenanceManager`.
+
+---
+
+## Maintenance Workflow
+
+```mermaid
+flowchart LR
+    A["Flag Equipment"] --> B["FIFO Queue"]
+    B --> C["Calculate Priority"]
+    C --> D["Max-Heap"]
+    D --> E["Service Highest Priority"]
+    E --> F["Maintenance History"]
+
+    style A fill:#9ACD32,color:#101010
+    style D fill:#9ACD32,color:#101010
+    style F fill:#9ACD32,color:#101010
 ```
 
-## How it works
+### Priority Calculation
 
-`web.WebServer` loads the data into ONE `EquipmentStore` and ONE `MaintenanceManager` (MySQL first, the CSV if MySQL isn't reachable), then starts the JDK's built-in HTTP server. The browser calls `/api/...` with `fetch()`; `ApiRoutes` runs the store / manager methods and answers with JSON. No Spring and no extra libraries.
+The system calculates equipment maintenance priority using the following formula:
 
-| Page | What it shows | Structures behind it |
+```text
+Priority = (Severity × 10,000) + Usage Count
+```
+
+Equipment with a higher calculated priority is serviced before equipment with a lower priority.
+
+The FIFO queue organizes newly flagged equipment, while the max-heap determines maintenance urgency.
+
+Completed maintenance operations are stored in the equipment's linked-list history.
+
+---
+
+## Data Structures and Algorithms
+
+### Implemented Data Structures
+
+| Data Structure | Implementation | Purpose |
 |---|---|---|
-| Overview | heap size, next up, fleet health, category folders, hot zones, activity | heap, array, hash table, linked list |
-| Equipment | category folders, search, register / edit / delete, service history | array + hash table + BST in sync, linked list |
-| Maintenance | Queue → Heap → Serviced as three folders | queue, max-heap, linked lists |
-| Floor & reports | BFS / DFS routes on the floor plan, sorting, searching race, BST, hash buckets | graph, sorts, searches, BST, hash table |
-| Benchmarks | measured times + charts next to the Big-O table | all of the above |
-| Users (admins) | add accounts, change roles, reset passwords, remove people | hash table, linked list |
+| Array | Equipment collection | Equipment storage and traversal |
+| Linked List | CustomLinkedList | Maintenance history and activity records |
+| Queue | CustomQueue | FIFO maintenance processing |
+| Max-Heap | CustomHeap | Priority-based maintenance scheduling |
+| Binary Search Tree | CustomBST | Equipment indexing and ordered operations |
+| Hash Table | CustomHashTable | Equipment lookup and user management |
+| Graph | CustomGraph | Gym floor plan representation |
 
-Press **Ctrl + K** anywhere to search equipment.
+### Implemented Algorithm Categories
 
-## Accounts and roles
-
-Everyone signs in before seeing the dashboard. The first time the app runs there are no accounts, so the sign-in page asks you to **create the admin account**. After that, the admin adds everyone else on the **Users** page.
-
-| Role | Can do |
+| Algorithm | Application |
 |---|---|
-| Admin | everything, plus deleting equipment, clearing the heap / serviced list, and managing users |
-| Staff | flag, promote and service equipment; register and edit machines; run benchmarks |
-| Member | gym members: look at every page, change nothing |
+| Linear Search | Sequential equipment searching |
+| Binary Search | Searching ordered equipment data |
+| Sorting Algorithms | Organizing equipment records |
+| Breadth-First Search (BFS) | Finding fewest-hop routes |
+| Depth-First Search (DFS) | Exploring floor plan connections |
+| Heap Operations | Inserting and retrieving prioritized equipment |
+| BST Operations | Equipment indexing and traversal |
 
-How it's protected (all plain Java, no libraries):
+### Data Structure Complexity Reference
 
-- Passwords are stored only as salted **PBKDF2-SHA256** hashes (120,000 rounds): in the `app_users` table when MySQL is connected, otherwise in `users.txt` (in `.gitignore`). Accounts made offline are copied into MySQL the first time it connects.
-- Admins can reset someone's password from the Users page; the app can generate a strong temporary one.
-- After signing in, the browser gets a random session cookie that is `HttpOnly` and `SameSite=Strict`. Sessions end after 30 minutes idle or 8 hours total.
-- 5 wrong passwords lock the account for 5 minutes, and 20 failed sign-ins from one address block it for 10 minutes. The error never says whether the username exists.
-- **Every** `/api` call is checked on the server: no session → 401, role too low → 403. Hidden buttons are only a convenience.
-- Changes must carry an `X-Requested-With` header that other websites can't add (CSRF protection), and every response sends security headers (CSP, no framing, no sniffing; HSTS behind HTTPS).
-- Request bodies are capped at 16 KB, every form field is validated on the server, and database errors are logged on the server instead of being shown in the browser.
-
-> The username and password your browser fills in on the sign-in page come from the **browser's own password manager** (Chrome/Edge offered to save them). Lime Gym never stores or sends back your password. To stop it, remove the saved login in the browser's password settings.
-
-## Database
-
-| Table | What's in it |
+| Operation | Typical Time Complexity |
 |---|---|
-| `equipment` | the 5,000 machines (one row each) |
-| `maintenance_log` | every finished service: machine, before → after, who, when. Loaded back into each machine's linked-list history on start-up |
-| `app_users` | accounts: username, role, salt, PBKDF2 hash |
+| Array traversal | O(n) |
+| Linear search | O(n) |
+| Binary search on sorted array | O(log n) |
+| Hash table lookup, average case | O(1) |
+| Hash table lookup, worst case | O(n) |
+| Max-heap insertion | O(log n) |
+| Max-heap maximum retrieval | O(1) |
+| Max-heap maximum removal | O(log n) |
+| BST search, average case | O(log n) |
+| BST search, worst case | O(n) |
+| BFS traversal | O(V + E) |
+| DFS traversal | O(V + E) |
 
-The app creates missing tables by itself and fills an empty `equipment` table from the CSV, so a brand-new database (like one on Azure) works on the first run. `schema.sql` documents the same tables.
+These values represent theoretical algorithm complexity. Actual execution times are evaluated through the application's benchmarking module.
 
-Settings are read from environment variables first, then `db.properties`:
+---
 
-| Variable | Example |
+## Application Modules
+
+| Module | Functionality | Data Structures |
+|---|---|---|
+| Overview | Fleet health, maintenance status, category folders, hot zones, and activity | Heap, array, hash table, linked list |
+| Equipment | Register, search, edit, delete, and view service history | Array, hash table, BST, linked list |
+| Maintenance | Queue, heap, and serviced equipment management | Queue, max-heap, linked list |
+| Floor and Reports | Floor navigation, sorting, searching, BST, and hash buckets | Graph, BST, hash table |
+| Benchmarks | Execution time measurements, charts, and Big-O comparisons | Multiple data structures |
+| Users | Account creation, role changes, password resets, and account removal | Hash table, linked list |
+
+Press **Ctrl + K** anywhere in the application to search equipment.
+
+---
+
+## Accounts and Access Control
+
+All users must sign in before accessing the application dashboard.
+
+During the first application startup, the system prompts the user to create an administrator account.
+
+Administrators can then create and manage additional accounts through the Users module.
+
+### User Roles
+
+| Permission | Admin | Staff | Member |
+|---|---|---|---|
+| View application pages | Yes | Yes | Yes |
+| Search equipment | Yes | Yes | Yes |
+| Register equipment | Yes | Yes | No |
+| Edit equipment | Yes | Yes | No |
+| Delete equipment | Yes | No | No |
+| Flag equipment | Yes | Yes | No |
+| Promote equipment to heap | Yes | Yes | No |
+| Service equipment | Yes | Yes | No |
+| Run benchmarks | Yes | Yes | No |
+| Clear heap and serviced list | Yes | No | No |
+| Manage user accounts | Yes | No | No |
+
+Authorization is enforced on the server rather than relying solely on hidden frontend controls.
+
+---
+
+## Security Implementation
+
+The application implements multiple security mechanisms using plain Java.
+
+### Password Security
+
+- Salted PBKDF2-SHA256 password hashing.
+- 120,000 hashing iterations.
+- Passwords are not stored as plaintext.
+- Administrators can reset user passwords.
+- Strong temporary passwords can be generated.
+- Accounts are stored in the MySQL `app_users` table when connected.
+- Offline accounts are stored in `users.txt`, which is excluded through `.gitignore`.
+- Offline accounts are copied into MySQL when the application first connects.
+
+### Session Management
+
+- Random session cookies.
+- HttpOnly cookie protection.
+- SameSite=Strict cookie policy.
+- Session expiration after 30 minutes of inactivity.
+- Maximum session lifetime of 8 hours.
+
+### Login Protection
+
+- Five failed password attempts trigger a five-minute account lockout.
+- Twenty failed sign-in attempts from one address trigger a ten-minute block.
+- Authentication errors do not disclose whether a username exists.
+
+### API Security
+
+- Server-side authentication and authorization for API requests.
+- HTTP 401 responses for unauthenticated requests.
+- HTTP 403 responses for insufficient permissions.
+- X-Requested-With header requirement for state-changing requests.
+- CSRF protection mechanism.
+- Content Security Policy (CSP).
+- Anti-framing and content-type sniffing protection.
+- HTTP Strict Transport Security when behind HTTPS.
+- Request body size limited to 16 KB.
+- Server-side input validation.
+- Database errors logged on the server.
+
+### Browser Password Manager
+
+Automatically populated login credentials may come from the browser's own password manager.
+
+Lime Gym does not return stored passwords to the browser.
+
+Saved credentials can be removed through the browser's password management settings.
+
+---
+
+## Database Design
+
+The system uses MySQL for persistent storage of equipment, maintenance history, and user accounts.
+
+### Database Tables
+
+| Table | Description |
 |---|---|
-| `DB_URL` | `jdbc:mysql://localhost:3306/gym_equipment_tracker?rewriteBatchedStatements=true&connectTimeout=3000` |
-| `DB_USERNAME` | `root` |
-| `DB_PASSWORD` | your password |
-| `LIMEGYM_DATA_DIR` | folder for `users.txt` when MySQL is offline (default: the project folder) |
+| equipment | Stores equipment records |
+| maintenance_log | Stores completed maintenance operations |
+| app_users | Stores usernames, roles, salts, and password hashes |
 
-## How to run (VS Code)
+### Conceptual Database Relationships
 
-1. Install the **Extension Pack for Java** in VS Code and open this folder. `.vscode/settings.json` already points to `src`, `bin` and `lib`.
-2. **MySQL password:** copy `db.properties.example` to `db.properties` (same folder) and put in your MySQL root password. `db.properties` is in `.gitignore`, so it is never uploaded.
-3. **Database (first time only):** create an empty `gym_equipment_tracker` database in MySQL Workbench (or run `schema.sql`). The app creates the tables and loads the 5,000 rows on its first run.
-4. Open `src/Main.java` and click **Run**. It starts the web server and opens **http://localhost:8080** in your browser. Run it from the project folder so it finds `web/`, `data/` and `db.properties`. Stop it with the red square in VS Code.
+```mermaid
+erDiagram
+    EQUIPMENT ||--o{ MAINTENANCE_LOG : has
 
-If MySQL isn't running or `db.properties` is missing, the app still opens using the CSV and shows **Offline · CSV data** in the sidebar. Changes are not saved in that mode.
+    EQUIPMENT {
+        string equipment_record
+    }
 
-The port comes from the `PORT` environment variable when it's set (Azure App Service sets it), otherwise 8080.
+    MAINTENANCE_LOG {
+        string equipment_reference
+        string service_details
+        string serviced_by
+        string service_timestamp
+    }
+
+    APP_USERS {
+        string username
+        string role
+        string salt
+        string password_hash
+    }
+```
+
+The diagram represents the conceptual data model. Refer to `schema.sql` for the actual database columns, constraints, and relationships.
+
+### Database Initialization
+
+The application automatically creates missing database tables.
+
+If the equipment table is empty, the application imports the 5,000 equipment records from the CSV dataset.
+
+Completed maintenance records are loaded into each equipment item's linked-list history during startup.
+
+This initialization process also supports newly provisioned MySQL databases.
+
+---
+
+## Performance Benchmarking
+
+The application includes a benchmarking module for evaluating the performance of implemented data structures and algorithms.
+
+### Dataset
+
+- Dataset file: `data/equipment_dataset.csv`
+- Dataset size: 5,000 equipment records
+
+### Benchmarking Coverage
+
+- Searching operations
+- Sorting operations
+- Data structure operations
+- Graph traversal
+- Execution time comparisons
+- Theoretical Big-O complexity comparisons
+
+The benchmarking interface displays measured execution times and charts alongside theoretical complexity references.
+
+Actual benchmark results may vary depending on hardware, runtime conditions, and dataset characteristics.
+
+---
+
+## Project Structure
+
+```text
+Gym-Maintenance-Usage-Tracker/
+|
+|-- src/
+|   |-- model/
+|   |   |-- Equipment
+|   |   `-- MaintenanceRecord
+|   |
+|   |-- structures/
+|   |   |-- CustomQueue
+|   |   |-- CustomLinkedList
+|   |   |-- CustomHeap
+|   |   |-- CustomBST
+|   |   |-- CustomHashTable
+|   |   `-- CustomGraph
+|   |
+|   |-- service/
+|   |   |-- EquipmentStore
+|   |   |-- MaintenanceManager
+|   |   `-- GymFloorPlan
+|   |
+|   |-- db/
+|   |   |-- DatabaseConnector
+|   |   |-- EquipmentDAO
+|   |   |-- MaintenanceDAO
+|   |   |-- UserDAO
+|   |   `-- DatasetImporter
+|   |
+|   |-- benchmark/
+|   |   `-- Benchmark
+|   |
+|   |-- auth/
+|   |   |-- Role
+|   |   |-- User
+|   |   |-- UserStore
+|   |   |-- UserRepository
+|   |   |-- FileUserRepository
+|   |   |-- PasswordHasher
+|   |   |-- SessionManager
+|   |   `-- LoginThrottle
+|   |
+|   |-- web/
+|   |   |-- WebServer
+|   |   |-- ApiRoutes
+|   |   |-- AuthRoutes
+|   |   `-- Json
+|   |
+|   `-- Main.java
+|
+|-- web/
+|   |-- login.html
+|   |-- index.html
+|   |-- css/
+|   |-- js/
+|   `-- img/
+|
+|-- data/
+|   `-- equipment_dataset.csv
+|
+|-- benchmarks/
+|-- lib/
+|-- .vscode/
+|-- .gitignore
+|-- schema.sql
+|-- db.properties.example
+`-- README.md
+```
+
+### Package Responsibilities
+
+| Package | Responsibility |
+|---|---|
+| model | Equipment and maintenance record entities |
+| structures | Custom data structure implementations |
+| service | Equipment and maintenance business logic |
+| db | Database connectivity and data access |
+| benchmark | Algorithm performance evaluation |
+| auth | Authentication, authorization, and session management |
+| web | HTTP server, API routing, and JSON responses |
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+- Java Development Kit (JDK)
+- Visual Studio Code
+- Extension Pack for Java
+- MySQL Server
+- MySQL Workbench (optional)
+- Git (optional)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/ArkinIpac/Gym-Maintenance-Usage-Tracker.git
+```
+
+```bash
+cd Gym-Maintenance-Usage-Tracker
+```
+
+### Step 2: Open the Project
+
+Open the project folder using Visual Studio Code.
+
+Install the Extension Pack for Java if it is not already installed.
+
+The included `.vscode/settings.json` configuration points to the project's `src`, `bin`, and `lib` directories.
+
+### Step 3: Configure MySQL
+
+Copy the following file:
+
+```text
+db.properties.example
+```
+
+Rename the copied file to:
+
+```text
+db.properties
+```
+
+Configure your local MySQL credentials.
+
+The `db.properties` file is excluded through `.gitignore` to prevent accidental credential exposure.
+
+### Step 4: Create the Database
+
+Create an empty database using MySQL Workbench or the MySQL command line.
+
+```sql
+CREATE DATABASE IF NOT EXISTS gym_equipment_tracker;
+```
+
+Alternatively, execute the provided `schema.sql` file.
+
+The application automatically creates missing tables and imports the equipment dataset during the first startup.
+
+### Step 5: Run the Application
+
+Open:
+
+```text
+src/Main.java
+```
+
+Click **Run** in Visual Studio Code.
+
+The application starts the Java HTTP server and opens the browser.
+
+Default application address:
+
+```text
+http://localhost:8080
+```
+
+Run the application from the project root directory so that it can locate the web files, CSV dataset, and database configuration.
+
+### Step 6: Create an Administrator Account
+
+During the first startup, the application prompts you to create an administrator account.
+
+After signing in, additional staff and member accounts can be created through the Users module.
+
+---
+
+## Environment Configuration
+
+The application reads configuration from environment variables first, followed by `db.properties`.
+
+| Environment Variable | Purpose |
+|---|---|
+| DB_URL | MySQL JDBC connection URL |
+| DB_USERNAME | Database username |
+| DB_PASSWORD | Database password |
+| LIMEGYM_DATA_DIR | Directory for offline user storage |
+| PORT | Application HTTP server port |
+
+### Example Database URL
+
+```text
+jdbc:mysql://localhost:3306/gym_equipment_tracker?rewriteBatchedStatements=true&connectTimeout=3000
+```
+
+### Example Configuration
+
+```text
+DB_USERNAME=root
+DB_PASSWORD=your_mysql_password
+PORT=8080
+```
+
+The default offline user storage directory is the project folder.
+
+The application uses port 8080 when the `PORT` environment variable is not configured.
+
+### Cloud Deployment Considerations
+
+Environment-based database configuration and configurable application ports allow the application to be adapted for cloud hosting environments, including Azure App Service.
+
+A cloud deployment would require appropriate runtime configuration, database connectivity, persistent storage, HTTPS, and secure credential management.
+
+Cloud compatibility does not imply that the application is currently deployed on Microsoft Azure.
+
+---
+
+## Database Fallback
+
+If MySQL is unavailable or the database configuration is missing, the application can still start using the CSV equipment dataset.
+
+The sidebar displays:
+
+```text
+Offline · CSV data
+```
+
+Equipment changes made in offline mode are not persisted.
+
+Offline user accounts are stored separately using the local file-based user repository.
+
+---
+
+## Project Contributors
+
+This project was developed collaboratively by students from National University Clark as part of the Data Structures and Algorithms course.
+
+| Team Member |
+|---|
+| Jay Mark Lampa |
+| Krissy Gomez |
+| Kahlil Mendoza |
+| Rhobe Arkin Ipac |
+| John Benedict Jesalva |
+
+**Course:** CCDATRCL — Data Structures and Algorithms
+
+**Section:** ITE-201
+
+**Institution:** National University Clark
+
+---
+
+<div align="center">
+
+### LIME GYM
+
+**Applying Data Structures and Algorithms to Practical Equipment Management**
+
+*Academic Project | National University Clark*
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=9ACD32&height=100&section=footer" width="100%"/>
+
+</div>
