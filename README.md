@@ -43,6 +43,7 @@ CCDATRCL — Data Structures and Algorithms | ITE-201
 - [Installation and Setup](#installation-and-setup)
 - [Environment Configuration](#environment-configuration)
 - [Database Fallback](#database-fallback)
+- [Individual Contributions](#individual-contributions)
 - [Project Contributors](#project-contributors)
 
 ---
@@ -123,6 +124,7 @@ Completed maintenance operations are recorded in a linked-list history, while gr
 - MySQL Workbench
 - Git
 - GitHub
+- Claude AI (AI-Assisted Development)
 
 The application uses plain Java without Spring or additional application frameworks.
 
@@ -163,6 +165,8 @@ flowchart TD
     style J fill:#9ACD32,color:#101010
     style L fill:#4479A1,color:#ffffff
 ```
+
+The diagram provides a conceptual overview of the application architecture.
 
 ### Application Request Flow
 
@@ -252,7 +256,9 @@ Completed maintenance operations are stored in the equipment's linked-list histo
 | BFS traversal | O(V + E) |
 | DFS traversal | O(V + E) |
 
-These values represent theoretical algorithm complexity. Actual execution times are evaluated through the application's benchmarking module.
+These values represent theoretical algorithm complexity under standard implementation assumptions.
+
+Actual execution times are evaluated through the application's benchmarking module.
 
 ---
 
@@ -283,7 +289,7 @@ Administrators can then create and manage additional accounts through the Users 
 
 | Permission | Admin | Staff | Member |
 |---|---|---|---|
-| View application pages | Yes | Yes | Yes |
+| View non-administrative pages | Yes | Yes | Yes |
 | Search equipment | Yes | Yes | Yes |
 | Register equipment | Yes | Yes | No |
 | Edit equipment | Yes | Yes | No |
@@ -330,7 +336,7 @@ The application implements multiple security mechanisms using plain Java.
 
 ### API Security
 
-- Server-side authentication and authorization for API requests.
+- Server-side authentication and authorization for protected API requests.
 - HTTP 401 responses for unauthenticated requests.
 - HTTP 403 responses for insufficient permissions.
 - X-Requested-With header requirement for state-changing requests.
@@ -349,6 +355,10 @@ Automatically populated login credentials may come from the browser's own passwo
 Lime Gym does not return stored passwords to the browser.
 
 Saved credentials can be removed through the browser's password management settings.
+
+### Security Scope
+
+This application was developed as an academic project. Its security mechanisms are not a substitute for an independent security audit or production-readiness assessment.
 
 ---
 
@@ -389,7 +399,9 @@ erDiagram
     }
 ```
 
-The diagram represents the conceptual data model. Refer to `schema.sql` for the actual database columns, constraints, and relationships.
+The diagram represents the conceptual data model.
+
+Refer to [schema.sql](schema.sql) for the actual database columns, constraints, and relationships.
 
 ### Database Initialization
 
@@ -417,7 +429,6 @@ The application includes a benchmarking module for evaluating the performance of
 - Searching operations
 - Sorting operations
 - Data structure operations
-- Graph traversal
 - Execution time comparisons
 - Theoretical Big-O complexity comparisons
 
@@ -518,9 +529,9 @@ Gym-Maintenance-Usage-Tracker/
 - Java Development Kit (JDK)
 - Visual Studio Code
 - Extension Pack for Java
-- MySQL Server
+- MySQL Server (for persistent database storage)
 - MySQL Workbench (optional)
-- Git (optional)
+- Git (for cloning the repository)
 
 ### Step 1: Clone the Repository
 
@@ -531,6 +542,8 @@ git clone https://github.com/ArkinIpac/Gym-Maintenance-Usage-Tracker.git
 ```bash
 cd Gym-Maintenance-Usage-Tracker
 ```
+
+Alternatively, download the repository as a ZIP file and extract it.
 
 ### Step 2: Open the Project
 
@@ -616,7 +629,7 @@ The application reads configuration from environment variables first, followed b
 jdbc:mysql://localhost:3306/gym_equipment_tracker?rewriteBatchedStatements=true&connectTimeout=3000
 ```
 
-### Example Configuration
+### Example Configuration Values
 
 ```text
 DB_USERNAME=root
@@ -628,11 +641,22 @@ The default offline user storage directory is the project folder.
 
 The application uses port 8080 when the `PORT` environment variable is not configured.
 
+Never commit actual database credentials to a public repository.
+
 ### Cloud Deployment Considerations
 
 Environment-based database configuration and configurable application ports allow the application to be adapted for cloud hosting environments, including Azure App Service.
 
 A cloud deployment would require appropriate runtime configuration, database connectivity, persistent storage, HTTPS, and secure credential management.
+
+Potential Azure services for future deployment include:
+
+- Azure App Service
+- Azure Database for MySQL Flexible Server
+- Azure Key Vault
+- Azure Monitor
+
+These services represent potential future deployment options, not currently implemented Azure infrastructure.
 
 Cloud compatibility does not imply that the application is currently deployed on Microsoft Azure.
 
@@ -651,6 +675,62 @@ Offline · CSV data
 Equipment changes made in offline mode are not persisted.
 
 Offline user accounts are stored separately using the local file-based user repository.
+
+---
+
+## Individual Contributions
+
+### Rhobe Arkin Ipac — Project Lead & System Integrator
+
+Led the overall development of Lime Gym through an AI-assisted development approach, focusing on system requirements, component integration, functional testing, and iterative debugging.
+
+### Key Responsibilities
+
+- Defined system requirements and application features.
+- Directed the implementation of the full-stack application.
+- Integrated data structures contributed by team members.
+- Guided frontend, backend, and database development.
+- Performed functional testing and identified system errors.
+- Conducted iterative debugging with AI assistance.
+- Managed the GitHub repository and project documentation.
+
+### AI-Assisted Development
+
+Claude AI was used extensively for code generation, implementation assistance, and debugging across the following components:
+
+- Java HTTP server
+- HTTP API routing
+- HTML, CSS, and JavaScript interfaces
+- MySQL connectivity through JDBC
+- User authentication and authorization
+- Password hashing and security mechanisms
+
+The development process involved defining requirements, directing AI-generated implementations, testing application functionality, identifying issues, and iteratively resolving errors with AI assistance.
+
+These components were developed through AI-assisted implementation rather than independently written from scratch.
+
+### Team Collaboration
+
+Team members contributed to the implementation of individual data structures, including:
+
+- Hash Table
+- Queue
+- Binary Search Tree
+- Max-Heap
+- Linked List
+
+My primary contribution focused on directing development, integrating components, testing functionality, and resolving system issues through AI-assisted development.
+
+### Practical Experience Gained
+
+- Requirements definition
+- AI-assisted application development
+- System integration
+- Functional testing
+- Iterative debugging
+- Git and GitHub repository management
+- Technical documentation
+- Team collaboration
 
 ---
 
