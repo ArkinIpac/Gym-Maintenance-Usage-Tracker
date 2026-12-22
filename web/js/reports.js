@@ -350,3 +350,77 @@ App.pages.reports = (() => {
 
   return { title: "Floor & reports", eyebrow: "graph · sorting · searching · BST · hash table", init, onShow };
 })();
+// PREMIUM FITNESS V3 - Reports presentation
+
+(() => {
+  const page = App.pages.reports;
+  const originalInit = page.init;
+
+  page.eyebrow = "Facility intelligence and analytics";
+
+  page.init = function () {
+    originalInit.call(this);
+
+    const root = document.querySelector("#page-reports");
+
+    root.insertAdjacentHTML("afterbegin", `
+      <section class="fitness-section-banner">
+        <div>
+          <span class="fitness-kicker">
+            FACILITY INTELLIGENCE
+          </span>
+
+          <h2>
+            TRAIN SMARTER.<br>
+            <span>MANAGE BETTER.</span>
+          </h2>
+
+          <p>
+            Explore your gym layout, analyze equipment
+            performance and visualize data structures.
+          </p>
+        </div>
+
+        <div class="fitness-banner-symbol">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </div>
+      </section>
+
+      <div class="analytics-heading">
+        <span class="fitness-kicker">ANALYTICS WORKSPACE</span>
+        <h2>Explore your facility</h2>
+        <p>Select an analytical tool to get started.</p>
+      </div>
+    `);
+
+    const tools = {
+      graph: ["01", "Floor plan", "BFS & DFS"],
+      sorting: ["02", "Sorting", "Equipment ranking"],
+      searching: ["03", "Searching", "Lookup comparison"],
+      bst: ["04", "Binary search tree", "Usage analysis"],
+      hash: ["05", "Hash table", "Bucket visualization"]
+    };
+
+    root.querySelectorAll(".seg-tab").forEach(tab => {
+      const info = tools[tab.dataset.tool];
+
+      if (!info) return;
+
+      tab.innerHTML = `
+        <span class="analytics-tab-number">${info[0]}</span>
+        <strong>${info[1]}</strong>
+        <small>${info[2]}</small>
+      `;
+    });
+
+    root.querySelectorAll(".card").forEach(card => {
+      card.classList.add("analytics-card");
+    });
+  };
+})();

@@ -1,191 +1,618 @@
-// Overview page. Everything comes from one call to /api/overview.
+// LIME GYM - Premium Fitness Overview
 
 App.pages.overview = (() => {
-  const COND_COLORS = { EXCELLENT: "#C8FF00", GOOD: "#8CB300", FAIR: "#BDBDBD", POOR: "#FF9A3C", CRITICAL: "#FF4545" };
-  const CAT_CODES = { CARDIO: "CRD", STRENGTH_MACHINE: "STR", FREE_WEIGHT: "FRW", FUNCTIONAL: "FNC", ACCESSORY: "ACC" };
+
+  const COLORS = {
+    EXCELLENT: "#C8FF00",
+    GOOD: "#8CB300",
+    FAIR: "#A3A3A3",
+    POOR: "#FFAA5C",
+    CRITICAL: "#FF6464"
+  };
 
   function init() {
     $("#page-overview").innerHTML = `
-      <div class="bento">
-        <section class="card glass glow lift hero s7" aria-labelledby="heroLabel">
-          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2)">
-            <span class="dot live" style="background:var(--red);color:var(--red)"></span>Live · priority heap
-          </div>
-          <div class="hero-row">
-            <div class="big-num gtext" id="ovHeap">–</div>
-            <div style="padding-bottom:8px">
-              <div class="hero-label" id="heroLabel">machines in the heap</div>
-              <div class="muted" style="margin-top:4px">ranked by severity × 10,000 + usage</div>
+      <div class="premium-overview">
+
+        <!-- HERO BANNER -->
+
+        <section class="fitness-banner">
+          <div class="fitness-banner-content">
+            <span class="fitness-kicker">
+              LIME GYM / OPERATIONS
+            </span>
+
+            <h2>BUILT FOR<br>
+              <span>PERFORMANCE.</span>
+            </h2>
+
+            <p>
+              Keep every machine ready for every workout.
+              Monitor equipment health and manage maintenance
+              from one powerful workspace.
+            </p>
+
+            <div class="fitness-actions">
+              <a class="btn lime" href="#equipment">
+                Manage equipment ${ICON.arrow}
+              </a>
+
+              <a class="btn fitness-secondary" href="#maintenance">
+                Maintenance
+              </a>
             </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-            <button class="btn lime" id="ovFlagAll" data-need="staff">${ICON.flag} Flag all critical</button>
-            <button class="btn ghost" id="ovPromote" data-need="staff">Promote queue</button>
-            <div class="hero-stats">
-              <div><b id="ovQueue" style="color:var(--amber)">0</b>in queue</div>
-              <div><b id="ovServiced" style="color:var(--lime)">0</b>serviced</div>
+        </section>
+
+        <!-- KPI CARDS -->
+
+        <div class="fitness-kpis">
+
+          <article class="fitness-kpi">
+            <div class="kpi-head">
+              <span>Total equipment</span>
+              <span class="kpi-icon">${ICON.box}</span>
             </div>
-          </div>
-        </section>
+            <strong id="ovTotal">—</strong>
+            <small>Registered machines</small>
+          </article>
 
-        <section class="folder s5 stretch" aria-label="Next up">
-          <div class="folder-tab flat" style="--tab:170px">
-            <span style="width:22px;height:22px;border-radius:7px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font:600 12px var(--f-mono)">1</span>
-            Next up
-          </div>
-          <div class="folder-body flat lift" id="ovNext" style="--tab:170px;min-height:289px;height:calc(100% - 0px);display:flex;flex-direction:column;gap:18px"></div>
-        </section>
-
-        <section class="card glass lift s4" aria-labelledby="healthTitle">
-          <div class="card-head"><h2 class="card-title" id="healthTitle">Fleet health</h2><span class="card-sub" id="ovTotal"></span></div>
-          <div class="donut-wrap">
-            <div class="donut">
-              <svg width="160" height="160" viewBox="0 0 160 160" role="img" id="ovDonut"></svg>
-              <div class="donut-center"><b id="ovHealthy">–</b><span class="muted" style="font-size:12px">good or better</span></div>
+          <article class="fitness-kpi critical">
+            <div class="kpi-head">
+              <span>Critical equipment</span>
+              <span class="kpi-icon">${ICON.flag}</span>
             </div>
-            <div class="legend" id="ovLegend"></div>
+            <strong id="ovCritical">—</strong>
+            <small>Requires attention</small>
+          </article>
+
+          <article class="fitness-kpi healthy">
+            <div class="kpi-head">
+              <span>Fleet health</span>
+              <span class="kpi-icon">${ICON.check}</span>
+            </div>
+            <strong id="ovHealthy">—</strong>
+            <small>Good or excellent condition</small>
+          </article>
+
+          <article class="fitness-kpi pending">
+            <div class="kpi-head">
+              <span>Pending maintenance</span>
+              <span class="kpi-icon">${ICON.wrench}</span>
+            </div>
+            <strong id="ovPending">—</strong>
+            <small>Queue and priority heap</small>
+          </article>
+
+        </div>
+
+        <!-- ANALYTICS -->
+
+        <div class="fitness-analytics">
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+              <div>
+                <span class="fitness-kicker">INVENTORY</span>
+                <h3>Equipment distribution</h3>
+                <p>Machines across all categories</p>
+              </div>
+
+              <a href="#equipment" class="fitness-link">
+                View all →
+              </a>
+            </div>
+
+            <div id="ovFolders" class="fitness-distribution"></div>
+
+          </section>
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+              <div>
+                <span class="fitness-kicker">CONDITION</span>
+                <h3>Fleet health</h3>
+                <p>Equipment condition breakdown</p>
+              </div>
+            </div>
+
+            <div class="fitness-health">
+
+              <div class="fitness-donut">
+                <svg id="ovDonut"
+                  viewBox="0 0 160 160"
+                  role="img"
+                  aria-label="Equipment condition chart">
+                </svg>
+
+                <div class="fitness-donut-center">
+                  <strong id="ovHealthyRing">—</strong>
+                  <small>Healthy</small>
+                </div>
+              </div>
+
+              <div id="ovLegend" class="fitness-legend"></div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- MAINTENANCE PIPELINE -->
+
+        <section class="fitness-panel">
+
+          <div class="fitness-panel-head">
+            <div>
+              <span class="fitness-kicker">WORKFLOW</span>
+              <h3>Maintenance pipeline</h3>
+              <p>Track equipment from reporting to servicing</p>
+            </div>
+
+            <a href="#maintenance" class="fitness-link">
+              Open maintenance →
+            </a>
           </div>
-        </section>
 
-        <section class="card glass s8" aria-labelledby="foldersTitle">
-          <div class="card-head"><h2 class="card-title" id="foldersTitle">Equipment folders</h2><a href="#equipment" style="font-size:13px;font-weight:600;text-decoration:none">Browse all →</a></div>
-          <div id="ovFolders" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:14px"></div>
-        </section>
+          <div class="fitness-pipeline">
 
-        <section class="folder s8" aria-label="Priority heap">
-          <div class="folder-tab flat" style="--tab:236px">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 16H3z"/></svg>
-            Priority heap <span class="num" id="ovHeapTab" style="color:var(--red-text)"></span>
+            <div class="fitness-stage stage-queue">
+              <span>01 / REPORTED</span>
+              <strong id="ovQueue">—</strong>
+              <p>Waiting in queue</p>
+            </div>
+
+            <div class="fitness-stage stage-heap">
+              <span>02 / PRIORITIZED</span>
+              <strong id="ovHeap">—</strong>
+              <p>Priority heap</p>
+            </div>
+
+            <div class="fitness-stage stage-done">
+              <span>03 / COMPLETED</span>
+              <strong id="ovServiced">—</strong>
+              <p>Serviced equipment</p>
+            </div>
+
           </div>
-          <div class="folder-body flat" style="--tab:236px;padding-top:10px;padding-bottom:12px" id="ovTop"></div>
-        </section>
 
-        <section class="card glass s4" aria-labelledby="zonesTitle">
-          <div class="card-head"><h2 class="card-title" id="zonesTitle">Hot zones</h2><span class="card-sub">critical per zone</span></div>
-          <div id="ovZones" class="stack" style="gap:14px"></div>
-        </section>
+          <div class="fitness-actions">
+            <button class="btn lime"
+              id="ovFlagAll"
+              data-need="staff">
+              ${ICON.flag} Flag all critical
+            </button>
 
-        <section class="card glass s12" aria-labelledby="actTitle">
-          <div class="card-head">
-            <h2 class="card-title" id="actTitle">Activity</h2>
-            <span class="card-sub" style="display:flex;align-items:center;gap:8px"><span class="dot live" style="width:6px;height:6px;background:var(--lime);color:var(--lime)"></span>live</span>
+            <button class="btn ghost"
+              id="ovPromote"
+              data-need="staff">
+              Promote queue ${ICON.arrow}
+            </button>
           </div>
-          <div id="ovActivity"></div>
-        </section>
-      </div>`;
 
-    $("#ovFlagAll").addEventListener("click", async (e) => { await action("/api/maintenance/flag-critical", {}, e.currentTarget); load(); });
-    $("#ovPromote").addEventListener("click", async (e) => { await action("/api/maintenance/promote", {}, e.currentTarget); load(); });
+        </section>
+
+        <!-- PRIORITY MAINTENANCE -->
+
+        <div class="fitness-analytics">
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+              <div>
+                <span class="fitness-kicker">PRIORITY</span>
+                <h3>Maintenance priorities</h3>
+                <p>Ranked equipment awaiting service</p>
+              </div>
+
+              <span class="fitness-count" id="ovHeapTab">0</span>
+            </div>
+
+            <div id="ovTop"></div>
+
+          </section>
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+              <div>
+                <span class="fitness-kicker">NEXT ACTION</span>
+                <h3>Next equipment to service</h3>
+              </div>
+            </div>
+
+            <div id="ovNext"></div>
+
+          </section>
+
+        </div>
+
+        <!-- ZONES AND ACTIVITY -->
+
+        <div class="fitness-analytics">
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+              <div>
+                <span class="fitness-kicker">FACILITY</span>
+                <h3>Critical zones</h3>
+                <p>Areas requiring maintenance attention</p>
+              </div>
+            </div>
+
+            <div id="ovZones" class="fitness-distribution"></div>
+
+          </section>
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+              <div>
+                <span class="fitness-kicker">SYSTEM</span>
+                <h3>Recent activity</h3>
+              </div>
+
+              <span class="fitness-live">● Activity log</span>
+            </div>
+
+            <div id="ovActivity"></div>
+
+          </section>
+
+        </div>
+
+      </div>
+    `;
+
+    $("#ovFlagAll").addEventListener("click", async (e) => {
+      await action(
+        "/api/maintenance/flag-critical",
+        {},
+        e.currentTarget
+      );
+      await load();
+    });
+
+    $("#ovPromote").addEventListener("click", async (e) => {
+      await action(
+        "/api/maintenance/promote",
+        {},
+        e.currentTarget
+      );
+      await load();
+    });
+
     $("#ovNext").addEventListener("click", async (e) => {
-      const b = e.target.closest("[data-service]");
-      if (b) { await action("/api/maintenance/service", {}, b); load(); }
+      const button = e.target.closest("[data-service]");
+
+      if (button) {
+        await action("/api/maintenance/service", {}, button);
+        await load();
+      }
     });
   }
 
   async function load() {
-    const d = await api("/api/overview");
-    if (!d.ok) return;
 
-    $("#ovHeap").textContent = fmt(d.heap);
+    const d = await api("/api/overview");
+
+    if (!d.ok) {
+      toast(d.message || "Unable to load overview.", true);
+      return;
+    }
+
+    const conditions = d.conditions || [];
+    const categories = d.categories || [];
+
+    const total = conditions.reduce(
+      (sum, c) => sum + c.count, 0
+    );
+
+    const healthy = conditions
+      .filter(c => c.name === "EXCELLENT" || c.name === "GOOD")
+      .reduce((sum, c) => sum + c.count, 0);
+
+    const critical = conditions
+      .filter(c => c.name === "CRITICAL")
+      .reduce((sum, c) => sum + c.count, 0);
+
+    const healthPercent = total
+      ? Math.round(healthy / total * 100)
+      : 0;
+
+    // KPI statistics
+
+    $("#ovTotal").textContent = fmt(d.count);
+    $("#ovCritical").textContent = fmt(critical);
+    $("#ovHealthy").textContent = healthPercent + "%";
+    $("#ovHealthyRing").textContent = healthPercent + "%";
+
+    $("#ovPending").textContent =
+      fmt(Number(d.queue) + Number(d.heap));
+
     $("#ovQueue").textContent = fmt(d.queue);
+    $("#ovHeap").textContent = fmt(d.heap);
     $("#ovServiced").textContent = fmt(d.serviced);
-    $("#ovPromote").disabled = d.queue === 0;
-    $("#ovTotal").textContent = fmt(d.count) + " machines";
     $("#ovHeapTab").textContent = fmt(d.heap);
 
-    // Next up (top of the heap)
-    const n = d.next;
-    $("#ovNext").innerHTML = n ? `
-      <div>
-        <div class="mono" style="font-size:14px;color:var(--lime)">${esc(n.id)}</div>
-        <div class="detail-title" style="font-size:30px">${esc(n.name)}</div>
-        <div class="chips">${condPill(n.condition)}<span class="pill glassy">${esc(n.location)}</span><span class="pill glassy">${fmt(n.usage)} uses</span></div>
-      </div>
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--text-3)">
-          <span>Priority</span><span class="mono">${n.severity} × ${fmt(n.severityWeight)} + ${fmt(n.usage)}</span>
-        </div>
-        <div class="gtext" style="font:700 34px var(--f-display)">${fmt(n.priority)}</div>
-        <div style="margin-top:8px">${bar(Math.min(100, n.priority / 500))}</div>
-      </div>
-      <button class="btn lime" data-service data-need="staff" style="margin-top:auto">Service now ${ICON.arrow}</button>`
-      : `<div class="empty-state" style="flex:1">${ICON.check}<b style="color:var(--text)">The heap is empty</b>Flag equipment, then promote the queue to rank it.</div>`;
+    $("#ovPromote").disabled = d.queue === 0;
 
-    // Donut: one arc per condition
-    const C = 2 * Math.PI * 64;
-    let start = 0, svg = `<circle cx="80" cy="80" r="64" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>`;
-    const total = d.conditions.reduce((s, c) => s + c.count, 0) || 1;
-    d.conditions.forEach((c, i) => {
-      const len = (c.count / total) * C;
-      if (c.count > 0) {
-        svg += `<circle class="seg" cx="80" cy="80" r="64" fill="none" stroke="${COND_COLORS[c.name]}" stroke-width="14" stroke-linecap="round"
-          stroke-dasharray="${Math.max(len - 6, 1).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-start - 3).toFixed(1)}" style="animation-delay:${0.3 + i * 0.1}s"/>`;
-      }
-      start += len;
+    // Equipment distribution
+
+    const maxCategory = Math.max(
+      1, ...categories.map(c => c.count)
+    );
+
+    $("#ovFolders").innerHTML = categories.map(c => `
+      <a class="fitness-distribution-row"
+        href="#equipment"
+        data-cat="${esc(c.name)}">
+
+        <div class="distribution-label">
+          <span>${pretty(c.name)}</span>
+          <strong>${fmt(c.count)}</strong>
+        </div>
+
+        <div class="fitness-track">
+          <i style="width:${c.count / maxCategory * 100}%"></i>
+        </div>
+
+        <div class="distribution-meta">
+          <span>${fmt(c.avgUsage)} average uses</span>
+          <span class="critical-text">
+            ${fmt(c.critical)} critical
+          </span>
+        </div>
+
+      </a>
+    `).join("");
+
+    $$("#ovFolders [data-cat]").forEach(a => {
+      a.addEventListener("click", () => {
+        App.pages.equipment.setCategory(a.dataset.cat);
+      });
     });
+
+    // Fleet health donut
+
+    const circumference = 2 * Math.PI * 64;
+
+    let offset = 0;
+
+    let svg = `
+      <circle cx="80" cy="80" r="64"
+        fill="none"
+        stroke="#303330"
+        stroke-width="16"/>
+    `;
+
+    conditions.forEach(c => {
+
+      const length = total
+        ? c.count / total * circumference
+        : 0;
+
+      if (length > 0) {
+        svg += `
+          <circle
+            cx="80" cy="80" r="64"
+            fill="none"
+            stroke="${COLORS[c.name] || "#777777"}"
+            stroke-width="16"
+            stroke-dasharray="${length} ${circumference}"
+            stroke-dashoffset="${-offset}"
+            transform="rotate(-90 80 80)"/>
+        `;
+      }
+
+      offset += length;
+    });
+
     $("#ovDonut").innerHTML = svg;
-    $("#ovDonut").setAttribute("aria-label", "Condition breakdown: " + d.conditions.map((c) => `${fmt(c.count)} ${c.name.toLowerCase()}`).join(", "));
-    const healthy = d.conditions.filter((c) => c.name === "EXCELLENT" || c.name === "GOOD").reduce((s, c) => s + c.count, 0);
-    $("#ovHealthy").textContent = Math.round((healthy / total) * 100) + "%";
-    $("#ovLegend").innerHTML = d.conditions.map((c) =>
-      `<div class="legend-row"><i style="background:${COND_COLORS[c.name]}"></i><span>${pretty(c.name)}</span><span>${fmt(c.count)}</span></div>`).join("");
 
-    // Category folders
-    const maxCat = Math.max(1, ...d.categories.map((c) => c.count));
-    $("#ovFolders").innerHTML = d.categories.map((c) => `
-      <a class="folder mini" href="#equipment" data-cat="${c.name}">
-        <div class="folder-tab flat" style="color:${c.critical > 50 ? "var(--red-text)" : "var(--lime)"}">${CAT_CODES[c.name] || "EQ"}</div>
-        <div class="folder-body flat">
-          <div style="font-weight:600;font-size:14px">${pretty(c.name)}</div>
-          <div style="font:700 26px var(--f-display)">${fmt(c.count)}</div>
-          <div style="font-size:12px;line-height:1.5"><div style="color:var(--red-text)">${fmt(c.critical)} critical</div><div class="muted">${fmt(c.avgUsage)} avg uses</div></div>
-          <div class="bar thin"><i style="width:${(c.count / maxCat) * 100}%"></i></div>
+    $("#ovDonut").setAttribute(
+      "aria-label",
+      conditions.map(c =>
+        `${pretty(c.name)}: ${fmt(c.count)}`
+      ).join(", ")
+    );
+
+    $("#ovLegend").innerHTML = conditions.map(c => `
+      <div class="fitness-legend-row">
+        <i style="background:${COLORS[c.name] || "#777777"}"></i>
+        <span>${pretty(c.name)}</span>
+        <strong>${fmt(c.count)}</strong>
+      </div>
+    `).join("");
+
+    // Next equipment
+
+    const n = d.next;
+
+    $("#ovNext").innerHTML = n ? `
+      <div class="fitness-next">
+
+        <span class="fitness-kicker">${esc(n.id)}</span>
+
+        <h3>${esc(n.name)}</h3>
+
+        <div class="chips">
+          ${condPill(n.condition)}
+          <span class="pill glassy">${esc(n.location)}</span>
         </div>
-      </a>`).join("");
-    $$("#ovFolders [data-cat]").forEach((a) => a.addEventListener("click", () => App.pages.equipment.setCategory(a.dataset.cat)));
 
-    // Top of the heap
-    $("#ovTop").innerHTML = d.top.length ? d.top.map((h, i) => `
-      <div class="rank-row">
-        <div class="rank ${i === 0 ? "first" : ""}">${String(i + 1).padStart(2, "0")}</div>
-        <div style="min-width:0"><div style="font-weight:600">${esc(h.name)}</div><div class="sub-mono">${esc(h.id)}</div></div>
-        <div class="zone" style="font-size:13px;color:var(--text-2)">${esc(h.location)}</div>
-        <div><div class="mono num" style="font-size:14px">${fmt(h.priority)}</div><div style="margin-top:6px">${bar((h.priority % 10000) / 60)}</div></div>
-      </div>`).join("")
-      : `<div class="empty-state">${ICON.box}Nothing ranked yet. Use “Flag all critical”, then “Promote queue”.</div>`;
+        <div class="fitness-priority-score">
+          <small>Priority score</small>
+          <strong>${fmt(n.priority)}</strong>
+          <span>
+            ${n.severity} × ${fmt(n.severityWeight)}
+            + ${fmt(n.usage)}
+          </span>
+        </div>
 
-    // Hot zones: the 6 zones with the most critical machines
-    const zones = [...d.zones].sort((a, b) => b.critical - a.critical).slice(0, 6);
-    const maxZone = Math.max(1, zones[0] ? zones[0].critical : 1);
-    $("#ovZones").innerHTML = zones.map((z) => `
-      <div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>${esc(z.name)}</span><span class="mono" style="color:var(--red-text)">${z.critical}</span></div>
-        ${bar((z.critical / maxZone) * 100, true)}
-      </div>`).join("");
+        <button class="btn lime block"
+          data-service
+          data-need="staff">
+          ${ICON.wrench} Service now
+        </button>
+
+      </div>
+    ` : `
+      <div class="fitness-empty">
+        <div class="fitness-empty-icon">${ICON.check}</div>
+        <strong>No equipment in the priority heap</strong>
+        <p>Flag equipment and promote the queue to begin.</p>
+      </div>
+    `;
+
+    // Priority ranking
+
+    const top = d.top || [];
+
+    $("#ovTop").innerHTML = top.length
+      ? top.map((h, i) => `
+        <div class="fitness-rank">
+
+          <span class="fitness-rank-number">
+            ${String(i + 1).padStart(2, "0")}
+          </span>
+
+          <div class="fitness-rank-info">
+            <strong>${esc(h.name)}</strong>
+            <small>${esc(h.id)} · ${esc(h.location)}</small>
+          </div>
+
+          <strong class="fitness-score">
+            ${fmt(h.priority)}
+          </strong>
+
+        </div>
+      `).join("")
+      : `
+        <div class="fitness-empty">
+          <div class="fitness-empty-icon">${ICON.box}</div>
+          <strong>No ranked equipment</strong>
+          <p>Promote reported machines to the priority heap.</p>
+        </div>
+      `;
+
+    // Critical zones
+
+    const zones = [...(d.zones || [])]
+      .sort((a, b) => b.critical - a.critical)
+      .slice(0, 6);
+
+    const maxZone = Math.max(
+      1, ...zones.map(z => z.critical)
+    );
+
+    $("#ovZones").innerHTML = zones.map(z => `
+      <div class="fitness-distribution-row">
+
+        <div class="distribution-label">
+          <span>${esc(z.name)}</span>
+          <strong class="critical-text">
+            ${fmt(z.critical)}
+          </strong>
+        </div>
+
+        <div class="fitness-track danger-track">
+          <i style="width:${z.critical / maxZone * 100}%"></i>
+        </div>
+
+      </div>
+    `).join("");
 
     $("#ovActivity").innerHTML = activityHtml(d.activity);
   }
 
   return {
+
     title: "Overview",
+
     eyebrow: () => today(),
-    actions: () => `<button class="btn ghost" id="hdSearch">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'} Search <span class="kbd">Ctrl K</span></button>
-                    <a class="btn lime" href="#equipment" id="hdNew" data-need="staff">${ICON.plus} Register equipment</a>`,
+
+    actions: () => `
+      <button class="btn ghost" id="hdSearch">
+        Search <span class="kbd">Ctrl K</span>
+      </button>
+
+      <a class="btn lime"
+        href="#equipment"
+        id="hdNew"
+        data-need="staff">
+        ${ICON.plus} Register equipment
+      </a>
+    `,
+
     bindActions: () => {
+
       $("#hdSearch").addEventListener("click", openPalette);
-      $("#hdNew").addEventListener("click", () => setTimeout(() => App.pages.equipment.newItem(), 0));
+
+      $("#hdNew").addEventListener("click", () => {
+        setTimeout(() => App.pages.equipment.newItem(), 0);
+      });
+
     },
+
     init,
-    onShow: load,
+    onShow: load
+
   };
+
 })();
 
-// Activity feed rows, used by Overview and Maintenance.
+
+// Shared activity feed.
+// Also used by maintenance.js. Do not remove.
+
 function activityHtml(list) {
-  if (!list || !list.length) return `<div class="empty-state">${ICON.clock}No activity yet.</div>`;
-  return list.map((a) => {
-    const m = a.message;
-    const color = /^Serviced/.test(m) ? "var(--lime)" : /^Flagged/.test(m) ? "var(--amber)" : /^Deleted/.test(m) ? "var(--red)" : /MySQL|CSV/.test(m) ? "var(--green)" : "var(--text-2)";
-    return `<div class="activity-row"><time>${esc(a.time)}</time><span class="dot" style="background:${color}"></span><span>${esc(m)}${a.user && a.user !== "system" ? ` <span class="by">· ${esc(a.user)}</span>` : ""}</span></div>`;
+
+  if (!list || !list.length) {
+    return `
+      <div class="fitness-empty">
+        <div class="fitness-empty-icon">${ICON.clock}</div>
+        <strong>No activity yet</strong>
+        <p>System activity will appear here.</p>
+      </div>
+    `;
+  }
+
+  return list.map(a => {
+
+    const message = a.message;
+
+    const color =
+      /^Serviced/.test(message) ? "var(--lime)" :
+      /^Flagged/.test(message) ? "var(--amber)" :
+      /^Deleted/.test(message) ? "var(--red)" :
+      /MySQL|CSV/.test(message) ? "var(--green)" :
+      "var(--text-2)";
+
+    return `
+      <div class="activity-row">
+
+        <time>${esc(a.time)}</time>
+
+        <span class="dot"
+          style="background:${color}">
+        </span>
+
+        <span>
+          ${esc(message)}
+
+          ${a.user && a.user !== "system"
+            ? `<span class="by">· ${esc(a.user)}</span>`
+            : ""}
+        </span>
+
+      </div>
+    `;
+
   }).join("");
+
 }

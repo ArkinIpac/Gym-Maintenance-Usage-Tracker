@@ -1,168 +1,650 @@
-// Maintenance page: queue -> heap -> serviced, one folder each.
+// LIME GYM - Premium Maintenance Workspace
 
 App.pages.maintenance = (() => {
-  const COND_TEXT = { EXCELLENT: "#C8FF00", GOOD: "#A8D100", FAIR: "#BDBDBD", POOR: "#FFAA5C", CRITICAL: "#FF7A7A" };
+
   let state = null;
 
   function init() {
+
     $("#page-maintenance").innerHTML = `
-      <section class="pipeline glass" aria-label="Pipeline">
-        <div class="pipe-stat"><b id="mQueue" style="color:var(--amber)">0</b>in queue</div>
-        <div class="pipe-link"><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line class="flow" x1="0" y1="5" x2="200" y2="5" stroke="#C8FF00" stroke-width="3" stroke-linecap="round"/></svg>promote · O(k log n)</div>
-        <div class="pipe-stat"><b id="mHeap" class="gtext" style="font-size:44px;font-weight:800;line-height:1">0</b>in max-heap</div>
-        <div class="pipe-link"><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line class="flow" x1="0" y1="5" x2="200" y2="5" stroke="#C8FF00" stroke-width="3" stroke-linecap="round"/></svg>extractMax · O(log n)</div>
-        <div class="pipe-stat"><b id="mServiced" style="color:var(--lime)">0</b>serviced</div>
-      </section>
 
-      <div class="bento">
-        <section class="folder s4 stretch" aria-label="Queue">
-          <div class="folder-tab flat" style="--tab:200px"><span class="num" style="color:var(--amber)">01</span>Queue · FIFO</div>
-          <div class="folder-body flat" style="--tab:200px;display:flex;flex-direction:column;gap:10px;min-height:580px;height:100%">
-            <div class="hint">In the order reported. #1 is the front of the line.</div>
-            <div class="stack" id="mQueueList"></div>
-            <button class="btn lime" id="mPromote" data-need="staff" style="margin-top:auto">Promote to heap ${ICON.arrow}</button>
+      <div class="fitness-workspace">
+
+        <section class="fitness-section-banner">
+
+          <div>
+            <span class="fitness-kicker">MAINTENANCE OPERATIONS</span>
+
+            <h2>STAY READY.<br>
+              <span>STAY STRONG.</span>
+            </h2>
+
+            <p>Prioritize critical machines and keep your gym performing at its best.</p>
           </div>
+
+          <div class="fitness-banner-symbol">
+            ${ICON.wrench}
+          </div>
+
         </section>
 
-        <section class="folder s5 stretch" aria-label="Priority heap">
-          <div class="folder-tab flat" style="--tab:214px"><span class="num" style="color:var(--red-text)">02</span>Priority heap</div>
-          <div class="folder-body flat" style="--tab:214px;display:flex;flex-direction:column;gap:10px;min-height:580px;height:100%">
-            <div class="stack" id="mHeapList"></div>
-            <div style="margin-top:auto;display:flex;gap:10px">
-              <button class="btn lime" id="mService" data-need="staff" style="flex:1">${ICON.wrench} <span id="mServiceLabel">Service next</span></button>
-              <button class="btn ghost" id="mClearHeap" data-need="admin" aria-label="Clear the heap without servicing">Clear</button>
+        <div class="maintenance-kpis">
+
+          <article class="fitness-kpi pending">
+
+            <div class="kpi-head">
+              <span>Reported equipment</span>
+              <span class="kpi-icon">${ICON.flag}</span>
             </div>
-          </div>
-        </section>
 
-        <section class="folder s3 stretch" aria-label="Serviced">
-          <div class="folder-tab flat" style="--tab:170px"><span class="num" style="color:var(--lime)">03</span>Serviced</div>
-          <div class="folder-body flat" style="--tab:170px;display:flex;flex-direction:column;gap:10px;min-height:580px;height:100%">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="hint">Last 10, newest first</span>
-              <button class="btn ghost sm" id="mClearRecent" data-need="admin">Clear</button>
+            <strong id="mQueue">—</strong>
+            <small>Waiting in FIFO queue</small>
+
+          </article>
+
+          <article class="fitness-kpi critical">
+
+            <div class="kpi-head">
+              <span>Prioritized equipment</span>
+              <span class="kpi-icon">${ICON.wrench}</span>
             </div>
-            <div class="stack" id="mRecent" style="flex:1"></div>
-          </div>
-        </section>
 
-        <section class="card glass s7" aria-labelledby="mActTitle">
-          <div class="card-head"><h2 class="card-title" id="mActTitle">Activity</h2>
-            <span class="card-sub" style="display:flex;align-items:center;gap:8px"><span class="dot live" style="width:6px;height:6px;background:var(--lime);color:var(--lime)"></span>live</span></div>
-          <div id="mActivity"></div>
-        </section>
+            <strong id="mHeap">—</strong>
+            <small>Ranked in max-heap</small>
 
-        <section class="card glass s5" aria-labelledby="mHowTitle">
-          <h2 class="card-title" id="mHowTitle">How priority works</h2>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font:14px var(--f-mono)">
-            <span class="pill glassy" style="padding:8px 12px">severity</span><span class="muted">×</span>
-            <span class="pill glassy" style="padding:8px 12px" id="mWeight">10,000</span><span class="muted">+</span>
-            <span class="pill glassy" style="padding:8px 12px">usage</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px;text-align:center;font-size:12px">
-            ${["EXCELLENT", "GOOD", "FAIR", "POOR", "CRITICAL"].map((c, i) => `
-              <div><div style="height:8px;border-radius:4px;background:var(--c-${c})"></div>
-              <div style="margin-top:6px;color:var(--text-2)">${pretty(c)}</div><div class="mono">${i}</div></div>`).join("")}
-          </div>
-          <p class="note" style="margin:16px 0 0">A worse condition always wins over usage, so a Critical machine with 0 uses still outranks a Poor one with 9,999.</p>
-        </section>
-      </div>`;
+          </article>
 
-    $("#mPromote").addEventListener("click", (e) => run("/api/maintenance/promote", {}, e.currentTarget));
-    $("#mService").addEventListener("click", (e) => run("/api/maintenance/service", {}, e.currentTarget));
-    $("#mClearRecent").addEventListener("click", (e) => run("/api/maintenance/clear-recent", {}, e.currentTarget));
-    $("#mClearHeap").addEventListener("click", async () => {
-      const ok = await confirmDialog("Clear the heap",
-        `<p>Remove all ${fmt(state ? state.heap : 0)} machines from the priority heap?</p><p class="muted">Nothing is serviced. They can be flagged again later.</p>`, "Clear heap", true);
-      if (ok) run("/api/maintenance/clear-heap", {});
+          <article class="fitness-kpi healthy">
+
+            <div class="kpi-head">
+              <span>Completed services</span>
+              <span class="kpi-icon">${ICON.check}</span>
+            </div>
+
+            <strong id="mServiced">—</strong>
+            <small>Successfully serviced</small>
+
+          </article>
+
+        </div>
+
+        <div class="maintenance-board-heading">
+
+          <div>
+            <span class="fitness-kicker">WORKFLOW</span>
+            <h2>Maintenance board</h2>
+            <p>Report → Prioritize → Service</p>
+          </div>
+
+          <button class="btn ghost" id="mRefresh">
+            Refresh board
+          </button>
+
+        </div>
+
+        <div class="maintenance-board">
+
+          <!-- REPORTED -->
+
+          <section class="kanban-column kanban-queue">
+
+            <header class="kanban-header">
+
+              <div>
+                <span class="kanban-indicator"></span>
+                <strong>Reported</strong>
+              </div>
+
+              <span class="kanban-count" id="mQueueCount">0</span>
+
+            </header>
+
+            <p class="kanban-description">
+              First in, first out. Equipment waiting to be ranked.
+            </p>
+
+            <div class="kanban-list" id="mQueueList"></div>
+
+            <div class="kanban-footer">
+
+              <button class="btn lime block"
+                id="mPromote"
+                data-need="staff">
+                Promote to heap ${ICON.arrow}
+              </button>
+
+            </div>
+
+          </section>
+
+          <!-- PRIORITIZED -->
+
+          <section class="kanban-column kanban-heap">
+
+            <header class="kanban-header">
+
+              <div>
+                <span class="kanban-indicator"></span>
+                <strong>Prioritized</strong>
+              </div>
+
+              <span class="kanban-count" id="mHeapCount">0</span>
+
+            </header>
+
+            <p class="kanban-description">
+              Ranked by priority score. Highest priority first.
+            </p>
+
+            <div class="kanban-list" id="mHeapList"></div>
+
+            <div class="kanban-footer">
+
+              <button class="btn lime block"
+                id="mService"
+                data-need="staff">
+
+                ${ICON.wrench}
+                <span id="mServiceLabel">Service next</span>
+
+              </button>
+
+              <button class="btn ghost block"
+                id="mClearHeap"
+                data-need="admin">
+                Clear priority heap
+              </button>
+
+            </div>
+
+          </section>
+
+          <!-- COMPLETED -->
+
+          <section class="kanban-column kanban-completed">
+
+            <header class="kanban-header">
+
+              <div>
+                <span class="kanban-indicator"></span>
+                <strong>Completed</strong>
+              </div>
+
+              <span class="kanban-count" id="mDoneCount">0</span>
+
+            </header>
+
+            <p class="kanban-description">
+              Recent completed services, newest first.
+            </p>
+
+            <div class="kanban-list" id="mRecent"></div>
+
+            <div class="kanban-footer">
+
+              <button class="btn ghost block"
+                id="mClearRecent"
+                data-need="admin">
+                Clear recent list
+              </button>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- ACTIVITY AND ALGORITHM -->
+
+        <div class="fitness-analytics">
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+
+              <div>
+                <span class="fitness-kicker">SYSTEM LOG</span>
+                <h3>Maintenance activity</h3>
+                <p>Recent changes and completed operations</p>
+              </div>
+
+              <span class="fitness-live">● Activity log</span>
+
+            </div>
+
+            <div id="mActivity"></div>
+
+          </section>
+
+          <section class="fitness-panel">
+
+            <div class="fitness-panel-head">
+
+              <div>
+                <span class="fitness-kicker">ALGORITHM</span>
+                <h3>Priority calculation</h3>
+                <p>Severity and equipment usage determine ranking.</p>
+              </div>
+
+            </div>
+
+            <div class="priority-formula">
+
+              <span>Severity</span>
+              <b>×</b>
+              <span id="mWeight">10,000</span>
+              <b>+</b>
+              <span>Usage</span>
+
+            </div>
+
+            <div class="severity-scale">
+
+              ${[
+                ["EXCELLENT", "#c8ff00"],
+                ["GOOD", "#8cb300"],
+                ["FAIR", "#a3a3a3"],
+                ["POOR", "#ffaa5c"],
+                ["CRITICAL", "#ff6464"]
+              ].map(([c, color], i) => `
+
+                <div>
+
+                  <i style="background:${color}"></i>
+
+                  <strong>${i}</strong>
+
+                  <small>${pretty(c)}</small>
+
+                </div>
+
+              `).join("")}
+
+            </div>
+
+            <div class="algorithm-note">
+
+              <strong>Max-heap prioritization</strong>
+
+              <p>
+                Equipment with the highest calculated score
+                is serviced first. Severity has a weighted
+                contribution to the score, while usage
+                increases maintenance priority.
+              </p>
+
+              <div class="algorithm-complexity">
+
+                <div>
+                  <small>Heap insertion</small>
+                  <strong>O(log n)</strong>
+                </div>
+
+                <div>
+                  <small>Extract maximum</small>
+                  <strong>O(log n)</strong>
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    $("#mRefresh").addEventListener("click", load);
+
+    $("#mPromote").addEventListener("click", e => {
+      run(
+        "/api/maintenance/promote",
+        {},
+        e.currentTarget
+      );
     });
+
+    $("#mService").addEventListener("click", e => {
+      run(
+        "/api/maintenance/service",
+        {},
+        e.currentTarget
+      );
+    });
+
+    $("#mClearRecent").addEventListener("click", async e => {
+
+      const button = e.currentTarget;
+
+      const ok = await confirmDialog(
+        "Clear recent services?",
+        `<p>Clear the recent completed-services list?</p>`,
+        "Clear list",
+        true
+      );
+
+      if (ok) {
+        run("/api/maintenance/clear-recent", {}, button);
+      }
+    });
+
+    $("#mClearHeap").addEventListener("click", async e => {
+
+      const button = e.currentTarget;
+
+      const ok = await confirmDialog(
+        "Clear priority heap?",
+        `<p>Remove all ${fmt(state ? state.heap : 0)} machines from the priority heap?</p>
+         <p class="muted">Nothing is serviced. Equipment can be flagged again later.</p>`,
+        "Clear heap",
+        true
+      );
+
+      if (ok) {
+        run("/api/maintenance/clear-heap", {}, button);
+      }
+    });
+
   }
+
 
   async function run(path, data, button) {
+
     await action(path, data, button);
-    load();
+    await load();
   }
 
+
+  function empty(icon, title, message) {
+
+    return `
+
+      <div class="fitness-empty kanban-empty">
+
+        <div class="fitness-empty-icon">${icon}</div>
+
+        <strong>${title}</strong>
+
+        <p>${message}</p>
+
+      </div>
+
+    `;
+  }
+
+
   async function load() {
+
     const s = await api("/api/maintenance");
-    if (!s.ok) return;
+
+    if (!s.ok) {
+
+      toast(s.message || "Unable to load maintenance.", true);
+      return;
+    }
+
     state = s;
+
+    const queue = s.queueItems || [];
+    const top = s.top || [];
+    const recent = s.recent || [];
+
     $("#mQueue").textContent = fmt(s.queue);
     $("#mHeap").textContent = fmt(s.heap);
     $("#mServiced").textContent = fmt(s.serviced);
+
+    $("#mQueueCount").textContent = fmt(s.queue);
+    $("#mHeapCount").textContent = fmt(s.heap);
+    $("#mDoneCount").textContent = fmt(recent.length);
+
     $("#mWeight").textContent = fmt(s.severityWeight);
 
-    // 01 queue (show the first 6)
-    const q = s.queueItems || [];
-    $("#mQueueList").innerHTML = q.length ? q.slice(0, 6).map((e, i) => `
-      <div class="item item-enter" style="display:flex;gap:12px;align-items:center;animation-delay:${i * 40}ms">
-        <div class="qpos">#${i + 1}</div>
-        <div style="min-width:0"><div style="font-weight:600;font-size:14px">${esc(e.name)}</div>
-        <div class="sub-mono">${esc(e.id)} · <span style="color:${COND_TEXT[e.condition]}">${pretty(e.condition)}</span></div></div>
-      </div>`).join("") + (q.length > 6 ? `<div class="hint" style="text-align:center">+ ${fmt(q.length - 6)} more waiting</div>` : "")
-      : `<div class="dropzone">${ICON.flag}Queue is empty. Flag a machine by ID above.</div>`;
-    $("#mPromote").disabled = s.queue === 0;
-    $("#mPromote").innerHTML = (s.queue ? `Promote ${fmt(s.queue)} to heap ` : "Promote to heap ") + ICON.arrow;
 
-    // 02 heap (root highlighted, then the next 5)
-    const top = s.top || [];
-    $("#mHeapList").innerHTML = top.length ? top.slice(0, 6).map((e, i) => i === 0 ? `
-      <div class="item root item-enter">
-        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:1.2px;color:var(--lime)"><span>ROOT · NEXT UP</span><span class="mono" style="letter-spacing:0">heap[0]</span></div>
-        <div style="font:700 22px var(--f-display);margin-top:8px">${esc(e.name)}</div>
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px">
-          <span class="sub-mono" style="font-size:13px">${esc(e.id)} · ${esc(e.location)}</span>
-          <span class="gtext" style="font:700 22px var(--f-display)">${fmt(e.priority)}</span>
-        </div>
-      </div>` : `
-      <div class="item item-enter" style="animation-delay:${i * 40}ms">
-        <div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600;font-size:14px">${esc(e.name)}</span><span class="mono" style="font-size:13px">${fmt(e.priority)}</span></div>
-        <div class="sub-mono" style="margin:2px 0 9px">${esc(e.id)} · <span style="color:${COND_TEXT[e.condition]}">${pretty(e.condition)}</span> · ${fmt(e.usage)} uses</div>
-        ${bar((e.priority / top[0].priority) * 100, e.condition === "CRITICAL")}
-      </div>`).join("") + (s.heap > 6 ? `<div class="hint" style="text-align:center">+ ${fmt(s.heap - 6)} more, ordered by the heap</div>` : "")
-      : `<div class="dropzone">${ICON.box}The heap is empty. Promote the queue to rank machines.</div>`;
+    // REPORTED EQUIPMENT
+
+    $("#mQueueList").innerHTML = queue.length
+      ? queue.slice(0, 6).map((e, i) => `
+
+        <article class="kanban-task">
+
+          <div class="kanban-task-top">
+
+            <span class="kanban-position">
+              QUEUE #${i + 1}
+            </span>
+
+            ${condPill(e.condition)}
+
+          </div>
+
+          <h4>${esc(e.name)}</h4>
+
+          <small>${esc(e.id)}</small>
+
+        </article>
+
+      `).join("") + (
+        s.queue > 6
+          ? `<div class="kanban-more">+ ${fmt(s.queue - 6)} more waiting</div>`
+          : ""
+      )
+      : empty(
+        ICON.flag,
+        "No reported equipment",
+        "Flag a machine to add it to the maintenance queue."
+      );
+
+
+    $("#mPromote").disabled = s.queue === 0;
+
+    $("#mPromote").innerHTML =
+      (s.queue
+        ? `Promote ${fmt(s.queue)} machines `
+        : "Promote to heap ")
+      + ICON.arrow;
+
+
+    // PRIORITY HEAP
+
+    $("#mHeapList").innerHTML = top.length
+      ? top.slice(0, 6).map((e, i) => `
+
+        <article class="kanban-task ${i === 0 ? "kanban-root" : ""}">
+
+          <div class="kanban-task-top">
+
+            <span class="kanban-position">
+              ${i === 0 ? "NEXT TO SERVICE" : "PRIORITY #" + (i + 1)}
+            </span>
+
+            ${condPill(e.condition)}
+
+          </div>
+
+          <h4>${esc(e.name)}</h4>
+
+          <small>${esc(e.id)} · ${esc(e.location)}</small>
+
+          <div class="kanban-task-score">
+
+            <span>Priority score</span>
+
+            <strong>${fmt(e.priority)}</strong>
+
+          </div>
+
+          <div class="fitness-track">
+
+            <i style="width:${Math.max(
+              0,
+              Math.min(100, e.priority / Math.max(1, top[0].priority) * 100)
+            )}%"></i>
+
+          </div>
+
+          <small>${fmt(e.usage)} uses</small>
+
+        </article>
+
+      `).join("") + (
+        s.heap > 6
+          ? `<div class="kanban-more">+ ${fmt(s.heap - 6)} more ranked</div>`
+          : ""
+      )
+      : empty(
+        ICON.box,
+        "No prioritized equipment",
+        "Promote the queue to rank machines by maintenance priority."
+      );
+
+
     $("#mService").disabled = s.heap === 0;
     $("#mClearHeap").disabled = s.heap === 0;
-    $("#mServiceLabel").textContent = top.length ? `Service ${top[0].name}` : "Service next";
 
-    // 03 serviced
-    $("#mRecent").innerHTML = s.recent.length ? s.recent.map((r, i) => `
-      <div class="item item-enter" style="animation-delay:${i * 40}ms">
-        <div class="mono" style="font-size:13px;color:var(--lime)">${esc(r.id)}</div>
-        <div class="sub-mono">${esc(r.date)} · ${esc(r.note)}${r.by ? ` · ${esc(r.by)}` : ""}</div>
-        <div style="display:flex;align-items:center;gap:6px;margin-top:8px">${condPill(r.before)}<span class="muted">→</span>${condPill(r.after)}</div>
-      </div>`).join("")
-      : `<div class="dropzone" style="flex:1">${ICON.check}Serviced machines land here. Usage resets to 0.</div>`;
-    $("#mClearRecent").disabled = s.recent.length === 0;
+    $("#mServiceLabel").textContent =
+      top.length ? "Service next equipment" : "Service next";
+
+
+    // COMPLETED SERVICES
+
+    $("#mRecent").innerHTML = recent.length
+      ? recent.map(r => `
+
+        <article class="kanban-task kanban-success">
+
+          <div class="kanban-task-top">
+
+            <span class="kanban-position">
+              ${ICON.check} SERVICED
+            </span>
+
+          </div>
+
+          <h4>${esc(r.id)}</h4>
+
+          <small>${esc(r.date)}</small>
+
+          <div class="chips">
+            ${condPill(r.before)}
+            <span class="muted">→</span>
+            ${condPill(r.after)}
+          </div>
+
+          <p>${esc(r.note)}</p>
+
+          ${r.by ? `<small>Serviced by ${esc(r.by)}</small>` : ""}
+
+        </article>
+
+      `).join("")
+      : empty(
+        ICON.check,
+        "No completed services",
+        "Successfully serviced equipment will appear here."
+      );
+
+
+    $("#mClearRecent").disabled = recent.length === 0;
 
     $("#mActivity").innerHTML = activityHtml(s.activity);
   }
 
-  async function flagFromHeader(btn) {
+
+  async function flagFromHeader(button) {
+
     const input = $("#hdFlagId");
     const id = input.value.trim();
-    if (!id) { toast("Type an equipment ID first, e.g. EQ-00042.", true); input.focus(); return; }
-    const r = await action("/api/maintenance/flag", { id }, btn);
+
+    if (!id) {
+
+      toast("Enter an equipment ID, e.g. EQ-00042.", true);
+      input.focus();
+
+      return;
+    }
+
+    const r = await action(
+      "/api/maintenance/flag",
+      { id },
+      button
+    );
+
     if (r.ok) input.value = "";
-    load();
+
+    await load();
   }
 
+
   return {
+
     title: "Maintenance",
-    eyebrow: "queue → heap → service",
+
+    eyebrow: "Equipment servicing and prioritization",
+
     actions: () => `
+
       <label class="inline-input flat" data-need="staff">
+
         <span class="label">ID</span>
-        <input id="hdFlagId" class="mono" placeholder="EQ-00042" style="width:130px" autocomplete="off" aria-label="Equipment ID to flag">
-        <button class="btn lime sm" id="hdFlag">Flag</button>
+
+        <input id="hdFlagId"
+          class="mono"
+          placeholder="EQ-00042"
+          style="width:130px"
+          autocomplete="off"
+          aria-label="Equipment ID to flag">
+
+        <button class="btn lime sm" id="hdFlag">
+          Flag
+        </button>
+
       </label>
-      <button class="btn ghost" id="hdFlagAll" data-need="staff">${ICON.flag} Flag all critical</button>`,
+
+      <button class="btn ghost"
+        id="hdFlagAll"
+        data-need="staff">
+
+        ${ICON.flag} Flag all critical
+
+      </button>
+
+    `,
+
     bindActions: () => {
-      $("#hdFlag").addEventListener("click", (e) => flagFromHeader(e.currentTarget));
-      $("#hdFlagId").addEventListener("keydown", (e) => { if (e.key === "Enter") flagFromHeader($("#hdFlag")); });
-      $("#hdFlagAll").addEventListener("click", (e) => run("/api/maintenance/flag-critical", {}, e.currentTarget));
+
+      $("#hdFlag").addEventListener("click", e => {
+        flagFromHeader(e.currentTarget);
+      });
+
+      $("#hdFlagId").addEventListener("keydown", e => {
+
+        if (e.key === "Enter") {
+
+          e.preventDefault();
+          flagFromHeader($("#hdFlag"));
+        }
+
+      });
+
+      $("#hdFlagAll").addEventListener("click", e => {
+
+        run(
+          "/api/maintenance/flag-critical",
+          {},
+          e.currentTarget
+        );
+
+      });
+
     },
+
     init,
-    onShow: load,
+    onShow: load
+
   };
+
 })();

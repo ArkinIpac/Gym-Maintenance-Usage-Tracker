@@ -1,0 +1,3087 @@
+/* ==========================================
+   LIME GYM
+   PREMIUM FITNESS EDITION V3
+   ========================================== */
+
+:root {
+  --bg: #0d0e0d;
+  --glass: #171917;
+  --glass-card: #171917;
+  --glass-line: #292d28;
+  --glass-line-2: #3b4237;
+
+  --text: #f5f6f3;
+  --text-2: #c0c4bc;
+  --text-3: #92988d;
+  --text-4: #858b80;
+
+  --lime: #c8ff00;
+  --on-lime: #10120b;
+
+  --amber: #ffba68;
+  --amber-bg: #33291c;
+
+  --grad-lime: #c8ff00;
+  --grad-text: #c8ff00;
+  --grad-bar: #c8ff00;
+  --grad-bar-red: #ff6464;
+
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 16px;
+
+  --f-body: "Geist", "Segoe UI", sans-serif;
+  --f-display: "Geist", "Segoe UI", sans-serif;
+  --f-mono: "Geist Mono", monospace;
+}
+
+
+/* ==========================================
+   GLOBAL
+   ========================================== */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+  font-family: var(--f-body);
+}
+
+.backdrop,
+.grid-lines,
+.orb,
+.glow::before,
+.btn.lime::after,
+.dot.live::after {
+  display: none;
+}
+
+.glass,
+.flat {
+  background: var(--glass);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.gtext {
+  color: var(--lime);
+  background: none;
+  -webkit-text-fill-color: var(--lime);
+}
+
+.shell {
+  padding: 0;
+  gap: 0;
+  min-height: 100vh;
+}
+
+.main {
+  min-width: 0;
+  padding: 30px clamp(18px, 3vw, 44px) 48px;
+  gap: 24px;
+}
+
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  height: 100dvh;
+
+  top: 0;
+  padding: 24px 16px;
+  gap: 18px;
+
+  background: #121412;
+
+  border: 0;
+  border-right: 1px solid #292d28;
+  border-radius: 0;
+
+  overflow-y: auto;
+}
+
+.brand {
+  padding: 4px 8px 22px;
+  border-bottom: 1px solid var(--glass-line);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.brand-name {
+  font-family: var(--f-body);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nav {
+  gap: 6px;
+}
+
+.nav-item {
+  height: 46px;
+  padding: 0 14px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  transition: background-color .15s ease;
+}
+
+.nav-item:hover {
+  background: #20241e;
+  transform: none;
+}
+
+.nav-item.active {
+  background: var(--lime);
+  color: #11150a;
+  border-color: var(--lime);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.nav-item.active .nav-count {
+  color: #26310c;
+}
+
+.nav-item.active .nav-badge {
+  background: #293519;
+  color: var(--lime);
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+.side-box,
+.db,
+.user-chip {
+  background: #1a1d19;
+  border-radius: 10px;
+}
+
+.side-box {
+  padding: 16px;
+}
+
+.side-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.side-row b,
+.nav-count,
+.nav-badge,
+.avatar {
+  font-family: var(--f-body);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.avatar {
+  box-shadow: none;
+}
+
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+
+.page-head {
+  margin-bottom: 4px;
+}
+
+.page-title {
+  font-family: var(--f-body);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.eyebrow {
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.bento {
+  gap: 18px;
+}
+
+
+/* ==========================================
+   PREMIUM OVERVIEW
+   ========================================== */
+
+.premium-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+
+/* ==========================================
+   GYM HERO BANNER
+   ========================================== */
+
+.fitness-banner {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 320px;
+
+  border: 1px solid #343b2a;
+  border-radius: 18px;
+  overflow: hidden;
+
+  background-color: #141714;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(9, 11, 9, .98) 0%,
+      rgba(9, 11, 9, .88) 32%,
+      rgba(9, 11, 9, .48) 65%,
+      rgba(9, 11, 9, .10) 100%
+    ),
+    url("../img/gym-hero.jpg");
+
+  background-size: cover;
+  background-position: center 45%;
+}
+
+.fitness-banner-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 680px;
+
+  padding: 38px;
+}
+
+.fitness-kicker {
+  display: block;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  color: var(--lime);
+}
+
+.fitness-banner h2 {
+  margin: 16px 0;
+
+  font-family: "Unbounded", var(--f-body);
+  font-size: clamp(27px, 3.4vw, 50px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+
+  color: #fff;
+}
+
+.fitness-banner h2 span {
+  color: var(--lime);
+}
+
+.fitness-banner p {
+  max-width: 430px;
+
+  margin: 0 0 24px;
+
+  color: #c0c4bc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.fitness-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn.fitness-secondary {
+  background: rgba(20, 23, 20, .85);
+  border: 1px solid #555d4c;
+  color: #fff;
+}
+
+
+/* ==========================================
+   KPI CARDS
+   ========================================== */
+
+.fitness-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fitness-kpi {
+  min-width: 0;
+  padding: 20px;
+
+  background: #171917;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+}
+
+.kpi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.kpi-icon {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 10px;
+  background: #293519;
+  color: var(--lime);
+}
+
+.kpi-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.fitness-kpi strong {
+  display: block;
+  margin: 14px 0 8px;
+
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 750;
+  letter-spacing: -1.8px;
+  line-height: 1;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.fitness-kpi small {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.fitness-kpi.critical strong {
+  color: #ff7777;
+}
+
+.fitness-kpi.critical .kpi-icon {
+  background: #392222;
+  color: #ff7777;
+}
+
+.fitness-kpi.healthy strong {
+  color: var(--lime);
+}
+
+.fitness-kpi.pending strong {
+  color: var(--amber);
+}
+
+.fitness-kpi.pending .kpi-icon {
+  background: #35291b;
+  color: var(--amber);
+}
+
+
+/* ==========================================
+   ANALYTICS PANELS
+   ========================================== */
+
+.fitness-analytics {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.fitness-panel {
+  min-width: 0;
+  padding: 24px;
+
+  background: #171917;
+
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+}
+
+.fitness-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.fitness-panel-head h3 {
+  margin: 8px 0 5px;
+
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+.fitness-panel-head p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.fitness-link {
+  color: var(--lime);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fitness-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================
+   EQUIPMENT DISTRIBUTION
+   ========================================== */
+
+.fitness-distribution,
+#ovFolders {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fitness-distribution-row {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.distribution-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+  margin-bottom: 9px;
+
+  font-size: 13px;
+}
+
+.distribution-label strong {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fitness-track {
+  height: 8px;
+
+  background: #2b3028;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fitness-track i {
+  display: block;
+  height: 100%;
+
+  background: var(--lime);
+  border-radius: 20px;
+
+  transition: width .3s ease;
+}
+
+.distribution-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: 7px;
+
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.critical-text {
+  color: #ff7777;
+}
+
+.danger-track i {
+  background: #ff6464;
+}
+
+
+/* ==========================================
+   FLEET HEALTH
+   ========================================== */
+
+.fitness-health {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.fitness-donut {
+  position: relative;
+
+  width: 185px;
+  height: 185px;
+  flex-shrink: 0;
+}
+
+.fitness-donut svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fitness-donut-center {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fitness-donut-center strong {
+  color: var(--lime);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.fitness-donut-center small {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.fitness-legend {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.fitness-legend-row {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.fitness-legend-row i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.fitness-legend-row strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   MAINTENANCE PIPELINE
+   ========================================== */
+
+.fitness-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.fitness-stage {
+  padding: 20px;
+
+  background: #101310;
+  border: 1px solid var(--glass-line);
+  border-top: 3px solid var(--lime);
+  border-radius: 10px;
+}
+
+.fitness-stage > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: var(--text-3);
+}
+
+.fitness-stage strong {
+  display: block;
+
+  margin: 14px 0 8px;
+
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.fitness-stage p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.stage-queue {
+  border-top-color: var(--amber);
+}
+
+.stage-queue strong {
+  color: var(--amber);
+}
+
+.stage-heap {
+  border-top-color: #ff7777;
+}
+
+.stage-heap strong {
+  color: #ff7777;
+}
+
+.stage-done strong {
+  color: var(--lime);
+}
+
+
+/* ==========================================
+   MAINTENANCE PRIORITIES
+   ========================================== */
+
+.fitness-count {
+  padding: 6px 12px;
+
+  background: #342323;
+  border-radius: 6px;
+
+  color: #ff7777;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fitness-rank {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 0;
+  border-bottom: 1px solid var(--glass-line);
+}
+
+.fitness-rank:last-child {
+  border-bottom: 0;
+}
+
+.fitness-rank-number {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  border-radius: 8px;
+  background: #252c1e;
+
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fitness-rank-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fitness-rank-info strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.fitness-rank-info small {
+  display: block;
+  margin-top: 5px;
+
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.fitness-score {
+  font-size: 14px;
+  color: var(--lime);
+}
+
+.fitness-next {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fitness-next h3 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.fitness-priority-score {
+  padding: 18px;
+  border-radius: 10px;
+  background: #101310;
+}
+
+.fitness-priority-score small,
+.fitness-priority-score span {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.fitness-priority-score strong {
+  display: block;
+
+  margin: 8px 0;
+
+  color: var(--lime);
+  font-size: 36px;
+  font-weight: 800;
+}
+
+
+/* ==========================================
+   EMPTY STATES
+   ========================================== */
+
+.fitness-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 170px;
+  padding: 20px 12px;
+  gap: 10px;
+
+  text-align: center;
+}
+
+.fitness-empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  background: #28331c;
+  color: var(--lime);
+
+  border-radius: 14px;
+}
+
+.fitness-empty-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.fitness-empty strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.fitness-empty p {
+  max-width: 260px;
+
+  margin: 0;
+
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fitness-live {
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   SHARED CARDS
+   ========================================== */
+
+.card {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.card-title {
+  font-family: var(--f-body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+.card-sub {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.lift:hover {
+  transform: none;
+  border-color: #455239;
+}
+
+
+/* ==========================================
+   REMOVE OLD FOLDER DESIGN
+   ========================================== */
+
+.folder,
+.folder.mini {
+  min-width: 0;
+  padding-top: 0;
+
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+
+  background: var(--glass);
+  overflow: hidden;
+}
+
+.folder .folder-tab,
+.folder.mini .folder-tab {
+  position: static;
+
+  width: auto;
+  height: auto;
+  min-height: 44px;
+
+  padding: 16px 20px;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+
+  font-family: var(--f-body);
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.folder .folder-body,
+.folder.mini .folder-body {
+  min-width: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  padding: 16px 20px;
+}
+
+.folder-body::before {
+  display: none;
+}
+
+.folder.mini.selected {
+  border-color: var(--lime);
+}
+
+
+/* ==========================================
+   EQUIPMENT PAGE
+   ========================================== */
+
+#eqTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ftab {
+  border-radius: 8px;
+  border: 1px solid var(--glass-line);
+  background: #191c19;
+}
+
+.ftab.active {
+  background: var(--lime);
+  color: #11150a;
+  border-color: var(--lime);
+  font-weight: 700;
+}
+
+.ftab:hover {
+  transform: none;
+}
+
+#eqPanel {
+  border-top: 3px solid var(--lime);
+}
+
+#eqBody tr.selected {
+  background: #293519;
+}
+
+
+/* ==========================================
+   MAINTENANCE PAGE
+   ========================================== */
+
+#page-maintenance .pipeline {
+  border-radius: 14px;
+  padding: 24px;
+  background: #171917;
+}
+
+#page-maintenance .pipe-stat b {
+  font-family: var(--f-body);
+  font-style: normal;
+}
+
+#page-maintenance .folder[aria-label="Queue"] {
+  border-top: 3px solid var(--amber);
+}
+
+#page-maintenance .folder[aria-label="Priority heap"] {
+  border-top: 3px solid #ff6464;
+}
+
+#page-maintenance .folder[aria-label="Serviced"] {
+  border-top: 3px solid var(--lime);
+}
+
+#page-maintenance .folder-body {
+  min-height: 380px !important;
+  height: auto !important;
+}
+
+.item {
+  background: #101310;
+  border-radius: 9px;
+}
+
+.item.root {
+  background: #242e19;
+  border-color: #52672b;
+}
+
+
+/* ==========================================
+   REPORTS AND BENCHMARKS
+   ========================================== */
+
+.seg-tabs {
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.seg-tab {
+  border-radius: 7px;
+}
+
+.seg-tab.active {
+  background: var(--lime);
+  color: #11150a;
+  font-weight: 700;
+}
+
+.svg-viz {
+  max-width: 100%;
+}
+
+.output {
+  background: #101310;
+  border-radius: 10px;
+}
+
+#bmSort,
+#bmSearch {
+  background: #101310;
+  border-radius: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   USERS
+   ========================================== */
+
+#page-users .role-box {
+  background: #101310;
+  border-radius: 10px;
+}
+
+#page-users .avatar {
+  background: #293519;
+  color: var(--lime);
+}
+
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.btn {
+  min-height: 42px;
+  padding: 0 16px;
+
+  border-radius: 8px;
+
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn.lime {
+  background: var(--lime);
+  color: #10120b;
+  box-shadow: none;
+}
+
+.btn.lime:hover:not(:disabled) {
+  background: #d9ff4d;
+  box-shadow: none;
+}
+
+.btn:hover:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: none;
+}
+
+.btn.ghost {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: #262c22;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  width: 42px;
+  padding: 0;
+}
+
+.sm-icon {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+}
+
+.btn.sm {
+  min-height: 32px;
+}
+
+.btn.block {
+  width: 100%;
+}
+
+
+/* ==========================================
+   FORMS
+   ========================================== */
+
+.input,
+.select {
+  background-color: #101310;
+  border-radius: 8px;
+
+  font-family: var(--f-body);
+  font-size: 13px;
+}
+
+.input:focus,
+.select:focus {
+  background-color: #101310;
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px #c8ff0026;
+}
+
+.label {
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+.table-wrap {
+  border-radius: 10px;
+}
+
+table {
+  font-family: var(--f-body);
+  font-size: 13px;
+}
+
+th {
+  background: #222620;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+td {
+  border-bottom-color: var(--glass-line);
+}
+
+tbody tr:hover {
+  background: #20251e;
+}
+
+
+/* ==========================================
+   DIALOGS
+   ========================================== */
+
+.dialog,
+.palette {
+  background: #191c19;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.dialog {
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, .8);
+}
+
+
+/* ==========================================
+   ANIMATIONS AND ACCESSIBILITY
+   ========================================== */
+
+.page.active > *,
+.bento > *,
+.item-enter,
+.bar > i,
+.donut circle.seg {
+  animation: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #41483e #141614;
+}
+
+
+/* ==========================================
+   RESPONSIVE - LARGE DESKTOP
+   ========================================== */
+
+@media (min-width: 1600px) {
+
+  .fitness-health {
+    flex-direction: row;
+  }
+
+  .fitness-legend {
+    flex: 1;
+  }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE - LAPTOP
+   ========================================== */
+
+@media (max-width: 1250px) {
+
+  .fitness-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fitness-banner-content {
+    padding: 30px;
+  }
+
+  .fitness-panel {
+    padding: 20px;
+  }
+
+}
+
+@media (min-width: 861px) and (max-width: 1100px) {
+
+  .sidebar {
+    width: 210px;
+    padding: 18px 12px;
+  }
+
+  .main {
+    padding: 22px;
+  }
+
+  .fitness-analytics {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+   ========================================== */
+
+@media (max-width: 860px) {
+
+  .shell {
+    padding: 0 0 90px;
+  }
+
+  .main {
+    padding: 18px 14px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .fitness-banner {
+    min-height: 300px;
+  }
+
+  .fitness-banner-content {
+    padding: 24px;
+  }
+
+  .fitness-banner h2 {
+    font-size: 30px;
+  }
+
+  .fitness-kpis {
+    gap: 10px;
+  }
+
+  .fitness-kpi {
+    padding: 15px;
+  }
+
+  .fitness-analytics {
+    grid-template-columns: 1fr;
+  }
+
+  .fitness-panel {
+    padding: 18px;
+  }
+
+  .fitness-pipeline {
+    gap: 8px;
+  }
+
+  .fitness-stage {
+    padding: 12px;
+  }
+
+  .fitness-stage strong {
+    font-size: 28px;
+  }
+
+  .fitness-stage > span {
+    font-size: 9px;
+    letter-spacing: .5px;
+  }
+
+  .tabbar {
+    background: #171917;
+  }
+
+  .tabbar a,
+  .tab-account {
+    width: min(48px, 13vw);
+  }
+
+  .head-actions .btn {
+    white-space: normal;
+  }
+
+  #eqPanel {
+    position: static !important;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .fitness-banner h2 {
+    font-size: 24px;
+    letter-spacing: -1px;
+  }
+
+  .fitness-banner-content {
+    padding: 20px;
+  }
+
+  .fitness-pipeline {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .kpi-head {
+    font-size: 11px;
+  }
+
+  .fitness-kpi strong {
+    font-size: 27px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+}
+/* ==========================================
+   PREMIUM FITNESS V3
+   EQUIPMENT AND MAINTENANCE EXTENSION
+   ========================================== */
+
+.fitness-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+
+/* ==========================================
+   SECTION BANNERS
+   ========================================== */
+
+.fitness-section-banner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  min-height: 220px;
+  padding: 32px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 15, 11, .98),
+      rgba(12, 15, 11, .88) 45%,
+      rgba(12, 15, 11, .55)
+    ),
+    url("../img/gym-hero.jpg") center 45% / cover;
+
+  border: 1px solid #343b2a;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.fitness-section-banner h2 {
+  margin: 14px 0;
+
+  font-family: "Unbounded", var(--f-body);
+  font-size: clamp(23px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.fitness-section-banner h2 span {
+  color: var(--lime);
+}
+
+.fitness-section-banner p {
+  max-width: 440px;
+  margin: 0;
+
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fitness-banner-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+
+  background: #c8ff0014;
+  border: 1px solid #c8ff0040;
+  border-radius: 24px;
+
+  color: var(--lime);
+}
+
+.fitness-banner-symbol svg {
+  width: 48px;
+  height: 48px;
+}
+
+
+/* ==========================================
+   EQUIPMENT LAYOUT
+   ========================================== */
+
+.inventory-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(280px, 1fr);
+
+  gap: 18px;
+  align-items: start;
+}
+
+.inventory-main {
+  padding: 22px;
+  min-width: 0;
+}
+
+.inventory-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.inventory-total strong {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--lime);
+}
+
+.inventory-total small {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+
+/* ==========================================
+   CATEGORY FILTERS
+   ========================================== */
+
+#eqTabs.inventory-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.inventory-tabs .ftab {
+  position: static;
+
+  padding: 9px 13px;
+
+  min-height: 36px;
+  height: auto;
+
+  background: #101310;
+  border: 1px solid var(--glass-line);
+  border-radius: 7px;
+
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 500;
+
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.inventory-tabs .ftab.active {
+  background: var(--lime);
+  color: #11150a;
+  border-color: var(--lime);
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   SEARCH TOOLBAR
+   ========================================== */
+
+.inventory-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 18px;
+}
+
+.inventory-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 0 14px;
+  min-height: 44px;
+
+  background: #101310;
+  border: 1px solid var(--glass-line);
+  border-radius: 8px;
+}
+
+.inventory-search:focus-within {
+  border-color: var(--lime);
+}
+
+.inventory-search svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+
+  color: var(--text-3);
+}
+
+.inventory-search input {
+  width: 100%;
+  min-width: 0;
+
+  border: 0;
+  outline: 0;
+  background: transparent;
+
+  font: 13px var(--f-body);
+  color: var(--text);
+}
+
+
+/* ==========================================
+   INVENTORY TABLE
+   ========================================== */
+
+.inventory-table {
+  max-height: 650px;
+  overflow: auto;
+
+  border: 1px solid var(--glass-line);
+  border-radius: 10px;
+}
+
+.inventory-table table {
+  width: 100%;
+  min-width: 620px;
+}
+
+.inventory-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  background: #222620;
+  padding: 14px 12px;
+}
+
+.inventory-table td {
+  padding: 14px 12px;
+}
+
+.inventory-machine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inventory-machine-icon {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  background: #28321e;
+  color: var(--lime);
+
+  border-radius: 8px;
+}
+
+.inventory-machine-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.inventory-machine strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.inventory-machine small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.inventory-table tr.selected {
+  background: #293519;
+}
+
+.inventory-footer {
+  padding-top: 18px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+
+/* ==========================================
+   EQUIPMENT DETAIL PANEL
+   ========================================== */
+
+#eqPanel.inventory-details {
+  position: sticky;
+  top: 20px;
+
+  min-width: 0;
+  border-top: 1px solid var(--glass-line);
+}
+
+.inventory-detail-cover {
+  display: grid;
+  place-items: center;
+
+  min-height: 130px;
+
+  margin-bottom: 22px;
+
+  background:
+    linear-gradient(135deg, #28371a, #101310);
+
+  border-radius: 12px;
+  color: var(--lime);
+}
+
+.inventory-detail-cover svg {
+  width: 52px;
+  height: 52px;
+}
+
+.inventory-detail-name {
+  margin: 10px 0 14px;
+
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.7px;
+
+  overflow-wrap: anywhere;
+}
+
+.inventory-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+.inventory-metrics > div {
+  padding: 16px;
+
+  background: #101310;
+  border: 1px solid var(--glass-line);
+  border-radius: 9px;
+}
+
+.inventory-metrics small {
+  display: block;
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.inventory-metrics strong {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.inventory-metrics .inventory-priority {
+  grid-column: 1 / -1;
+}
+
+.inventory-priority strong {
+  color: var(--lime);
+  font-size: 32px;
+}
+
+.inventory-detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.inventory-action-row {
+  display: flex;
+  gap: 10px;
+}
+
+.inventory-action-row .btn {
+  flex: 1;
+}
+
+.inventory-history {
+  margin-top: 26px;
+}
+
+.inventory-history h3 {
+  margin: 8px 0 16px;
+  font-size: 17px;
+}
+
+.inventory-history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 14px;
+
+  background: #101310;
+  border: 1px solid var(--glass-line);
+  border-radius: 9px;
+}
+
+.inventory-history-item small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.inventory-empty {
+  min-height: 350px;
+}
+
+.inventory-empty .btn {
+  margin-top: 10px;
+}
+
+
+/* ==========================================
+   MAINTENANCE KPI CARDS
+   ========================================== */
+
+.maintenance-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+
+/* ==========================================
+   KANBAN BOARD
+   ========================================== */
+
+.maintenance-board-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  margin-top: 8px;
+}
+
+.maintenance-board-heading h2 {
+  margin: 8px 0 5px;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.7px;
+}
+
+.maintenance-board-heading p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.maintenance-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  align-items: stretch;
+}
+
+.kanban-column {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 470px;
+
+  padding: 16px;
+
+  background: #141714;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+}
+
+.kanban-queue {
+  --stage-color: #ffba68;
+}
+
+.kanban-heap {
+  --stage-color: #ff7777;
+}
+
+.kanban-completed {
+  --stage-color: #c8ff00;
+}
+
+.kanban-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 4px 0 14px;
+
+  border-bottom: 2px solid var(--stage-color);
+}
+
+.kanban-header > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.kanban-header strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.kanban-indicator {
+  width: 9px;
+  height: 9px;
+
+  background: var(--stage-color);
+  border-radius: 50%;
+}
+
+.kanban-count {
+  padding: 5px 9px;
+
+  background: #252a23;
+  color: var(--stage-color);
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kanban-description {
+  margin: 14px 0 18px;
+
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.kanban-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  flex: 1;
+}
+
+.kanban-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding-top: 18px;
+  margin-top: auto;
+}
+
+
+/* ==========================================
+   KANBAN TASK CARDS
+   ========================================== */
+
+.kanban-task {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 16px;
+
+  background: #1d201c;
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+.kanban-task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kanban-position {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  color: var(--stage-color);
+}
+
+.kanban-position svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kanban-task h4 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.kanban-task small {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.kanban-task p {
+  margin: 0;
+
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.kanban-root {
+  background: #252e1b;
+  border-color: #637a32;
+}
+
+.kanban-root .kanban-position {
+  color: var(--lime);
+}
+
+.kanban-success {
+  border-left: 3px solid var(--lime);
+}
+
+.kanban-task-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 4px;
+}
+
+.kanban-task-score span {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.kanban-task-score strong {
+  color: var(--lime);
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.kanban-empty {
+  min-height: 230px;
+
+  background: #101310;
+  border: 1px dashed #343a30;
+  border-radius: 10px;
+}
+
+.kanban-more {
+  padding: 10px;
+
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* ==========================================
+   PRIORITY ALGORITHM
+   ========================================== */
+
+.priority-formula {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 20px 12px;
+
+  background: #101310;
+  border-radius: 10px;
+}
+
+.priority-formula span {
+  padding: 9px 12px;
+
+  background: #293519;
+  border-radius: 6px;
+
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.priority-formula b {
+  color: var(--text-3);
+}
+
+.severity-scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+
+  margin: 24px 0;
+}
+
+.severity-scale > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.severity-scale i {
+  display: block;
+
+  width: 100%;
+  height: 6px;
+
+  border-radius: 10px;
+}
+
+.severity-scale strong {
+  font-size: 18px;
+}
+
+.severity-scale small {
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.algorithm-note {
+  padding: 18px;
+
+  background: #101310;
+  border-radius: 10px;
+}
+
+.algorithm-note > strong {
+  font-size: 14px;
+  color: var(--lime);
+}
+
+.algorithm-note p {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.algorithm-complexity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.algorithm-complexity > div {
+  padding: 12px;
+
+  background: #1d201c;
+  border-radius: 8px;
+}
+
+.algorithm-complexity small {
+  display: block;
+  color: var(--text-3);
+  font-size: 10px;
+}
+
+.algorithm-complexity strong {
+  display: block;
+  margin-top: 8px;
+
+  color: var(--lime);
+  font: 600 15px var(--f-mono);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1450px) {
+
+  .inventory-layout {
+    grid-template-columns:
+      minmax(0, 1.6fr)
+      minmax(260px, 1fr);
+  }
+
+  .inventory-main {
+    padding: 18px;
+  }
+
+  .kanban-column {
+    padding: 12px;
+  }
+
+  .kanban-task {
+    padding: 12px;
+  }
+
+}
+
+@media (max-width: 1200px) {
+
+  .inventory-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #eqPanel.inventory-details {
+    position: static;
+  }
+
+  .maintenance-board {
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+}
+
+@media (max-width: 860px) {
+
+  .fitness-section-banner {
+    min-height: 190px;
+    padding: 24px;
+  }
+
+  .fitness-banner-symbol {
+    display: none;
+  }
+
+  .maintenance-kpis {
+    gap: 10px;
+  }
+
+  .maintenance-board {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .kanban-column {
+    min-height: 330px;
+    padding: 16px;
+  }
+
+  .inventory-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-toolbar {
+    flex-wrap: wrap;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .maintenance-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .fitness-section-banner {
+    padding: 20px;
+  }
+
+  .fitness-section-banner h2 {
+    font-size: 23px;
+  }
+
+  .maintenance-board-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inventory-total {
+    align-items: flex-start;
+  }
+
+  .severity-scale small {
+    font-size: 9px;
+  }
+
+}
+/* ==========================================
+   LIME GYM - PREMIUM FITNESS V3
+   REPORTS, BENCHMARKS AND USERS
+   ========================================== */
+
+
+/* ==========================================
+   PAGE WORKSPACES
+   ========================================== */
+
+#page-reports.active,
+#page-users.active {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.analytics-heading {
+  margin: 8px 0 0;
+}
+
+.analytics-heading h2 {
+  margin: 9px 0 6px;
+
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -.7px;
+}
+
+.analytics-heading p {
+  margin: 0;
+
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.analytics-card {
+  background: #191d18 !important;
+
+  border: 1px solid #30352e !important;
+  border-radius: 14px !important;
+
+  box-shadow: none !important;
+
+  padding: 22px;
+}
+
+.analytics-card .card-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.analytics-card .card-sub {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   REPORTS - ANALYTICS NAVIGATION
+   ========================================== */
+
+#page-reports .seg-tabs {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  width: 100%;
+  gap: 12px;
+
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+#page-reports .seg-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 112px;
+  height: auto;
+
+  padding: 16px;
+
+  background: #191d18;
+  border: 1px solid #30352e;
+  border-radius: 12px;
+
+  text-align: left;
+  white-space: normal;
+
+  color: var(--text);
+}
+
+#page-reports .seg-tab:hover {
+  background: #252c20;
+  border-color: #637a32;
+}
+
+#page-reports .seg-tab.active {
+  background: #c8ff00;
+  border-color: #c8ff00;
+
+  color: #101310;
+}
+
+.analytics-tab-number {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+
+  color: var(--lime);
+}
+
+#page-reports .seg-tab strong {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+#page-reports .seg-tab small {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+#page-reports .seg-tab.active
+.analytics-tab-number,
+
+#page-reports .seg-tab.active small {
+  color: #394a0b;
+}
+
+#page-reports .tool:not(.active) {
+  display: none !important;
+}
+
+#page-reports .tool.active {
+  display: grid !important;
+  align-items: start;
+
+  gap: 18px;
+}
+
+
+/* ==========================================
+   REPORTS - GRAPH AND TREE
+   ========================================== */
+
+#page-reports #gSvg,
+#page-reports #bSvg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  padding: 10px;
+
+  background: #101310;
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+#page-reports #gSvg line[filter] {
+  display: none;
+}
+
+#page-reports #gSvg .flow {
+  stroke-dasharray: 10 7;
+  animation: none !important;
+}
+
+#page-reports .route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#page-reports .stop {
+  padding: 9px 12px;
+
+  background: #252b20;
+  border: 1px solid #39452e;
+  border-radius: 7px;
+
+  color: var(--text);
+  font-size: 12px;
+}
+
+#page-reports .stop.end {
+  background: #c8ff00;
+  border-color: #c8ff00;
+  color: #101310;
+  font-weight: 700;
+}
+
+#page-reports .route .arrow {
+  color: var(--lime);
+}
+
+
+/* ==========================================
+   REPORTS - ALGORITHM OUTPUT
+   ========================================== */
+
+#page-reports .output {
+  padding: 18px;
+
+  background: #101310;
+  border: 1px solid #30352e;
+  border-radius: 10px;
+
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  color: #c8ff00;
+}
+
+#page-reports .note {
+  padding: 14px;
+
+  background: #101310;
+  border-left: 2px solid var(--lime);
+  border-radius: 5px;
+
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#page-reports .kv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#page-reports .kv > div {
+  flex: 1;
+
+  min-width: 70px;
+
+  padding: 12px;
+
+  background: #101310;
+  border: 1px solid #30352e;
+  border-radius: 8px;
+}
+
+#page-reports .kv b {
+  color: var(--lime);
+  font-weight: 750;
+}
+
+#page-reports .race {
+  padding: 16px;
+
+  background: #101310;
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+#page-reports .buckets {
+  padding: 14px;
+
+  background: #101310;
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+
+/* ==========================================
+   BENCHMARK - KPI CARDS
+   ========================================== */
+
+.benchmark-kpis {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.benchmark-metric {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  min-height: 145px;
+  padding: 20px;
+
+  background: #191d18;
+  border: 1px solid #30352e;
+  border-radius: 12px;
+}
+
+.benchmark-metric > span {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.benchmark-metric > strong {
+  font-size: clamp(18px, 1.8vw, 28px);
+  font-weight: 800;
+
+  letter-spacing: -.8px;
+  overflow-wrap: anywhere;
+
+  color: var(--lime);
+}
+
+.benchmark-metric > small {
+  margin-top: auto;
+
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================
+   BENCHMARK - CHARTS
+   ========================================== */
+
+.benchmark-charts {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.benchmark-chart {
+  min-width: 0;
+}
+
+.benchmark-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin: 18px 0;
+
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.benchmark-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.benchmark-legend i {
+  display: inline-block;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 2px;
+}
+
+.benchmark-chart .svg-viz {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  min-height: 180px;
+
+  background: #101310;
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+
+/* ==========================================
+   BENCHMARK - TABLES
+   ========================================== */
+
+.benchmark-table {
+  overflow-x: auto;
+
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+.benchmark-table table {
+  min-width: 650px;
+  width: 100%;
+}
+
+.benchmark-table th {
+  padding: 15px 12px;
+
+  background: #252a23;
+  color: var(--text-2);
+
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.benchmark-table td {
+  padding: 15px 12px;
+}
+
+.benchmark-table td strong {
+  color: var(--lime);
+}
+
+.complexity-value {
+  display: inline-block;
+
+  padding: 5px 9px;
+
+  background: #293519;
+  border-radius: 5px;
+
+  font: 12px var(--f-mono);
+  color: var(--lime);
+}
+
+.benchmark-disclaimer {
+  padding: 20px;
+
+  background: #191d18;
+  border: 1px solid #30352e;
+  border-radius: 12px;
+}
+
+.benchmark-disclaimer strong {
+  font-size: 14px;
+  color: var(--lime);
+}
+
+.benchmark-disclaimer p {
+  margin: 10px 0 0;
+
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ==========================================
+   USERS - SECURITY SUMMARY
+   ========================================== */
+
+.security-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.security-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 22px;
+
+  background: #191d18;
+  border: 1px solid #30352e;
+  border-radius: 12px;
+}
+
+.security-card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  color: var(--text-3);
+}
+
+.security-card strong {
+  color: var(--lime);
+
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.security-card p {
+  margin: 0;
+
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+
+/* ==========================================
+   USERS - ACCOUNT DIRECTORY
+   ========================================== */
+
+#page-users .bento {
+  align-items: start;
+}
+
+#page-users .users-directory {
+  background: #191d18;
+  border: 1px solid #30352e;
+  border-radius: 14px;
+
+  padding: 20px;
+}
+
+#page-users .users-directory .folder-tab {
+  position: static;
+
+  width: auto;
+  min-height: 40px;
+
+  padding: 0 0 16px;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+
+  font-size: 18px;
+  font-weight: 750;
+}
+
+#page-users .users-directory .folder-tab::before,
+#page-users .users-directory .folder-tab::after {
+  display: none !important;
+}
+
+#page-users .users-directory .folder-body {
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#page-users .users-directory .table-wrap {
+  overflow-x: auto;
+
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+#page-users .users-directory table {
+  min-width: 380px;
+}
+
+#page-users .users-directory th {
+  background: #252a23;
+  padding: 14px 12px;
+}
+
+#page-users .users-directory td {
+  padding: 16px 12px;
+}
+
+#page-users .user-cell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#page-users .user-cell .avatar {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  background: #293519;
+  border: 1px solid #40552a;
+  border-radius: 10px;
+
+  color: var(--lime);
+  font-weight: 700;
+}
+
+#page-users .role-pill {
+  border-radius: 6px;
+
+  padding: 6px 10px;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+#page-users .role-ADMIN {
+  background: #c8ff00;
+  color: #101310;
+}
+
+#page-users .role-STAFF {
+  background: #293519;
+  color: #c8ff00;
+}
+
+#page-users .role-MEMBER {
+  background: #292d28;
+  color: #c0c5bc;
+}
+
+
+/* ==========================================
+   USERS - PERMISSIONS AND FORM
+   ========================================== */
+
+#page-users .role-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+#page-users .role-box {
+  padding: 20px;
+
+  background: #101310;
+  border: 1px solid #30352e;
+  border-radius: 10px;
+}
+
+#page-users .role-box p {
+  margin: 14px 0 0;
+
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#page-users #usForm {
+  gap: 16px;
+}
+
+#page-users #usForm .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+#page-users #usForm .input,
+#page-users #usForm .select {
+  min-height: 44px;
+
+  background: #101310;
+  border: 1px solid #343a30;
+  border-radius: 8px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1400px) {
+
+  #page-reports .seg-tabs {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .benchmark-kpis {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 1100px) {
+
+  #page-reports .tool.active {
+    grid-template-columns: 1fr;
+  }
+
+  #page-reports .tool.active > * {
+    grid-column: 1 / -1;
+  }
+
+  .benchmark-charts {
+    grid-template-columns: 1fr;
+  }
+
+  #page-users .bento {
+    grid-template-columns: 1fr;
+  }
+
+  #page-users .bento > * {
+    grid-column: 1 / -1;
+  }
+
+}
+
+@media (max-width: 860px) {
+
+  #page-reports .seg-tabs {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .security-summary {
+    grid-template-columns: 1fr;
+  }
+
+  #page-users .role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-card {
+    padding: 16px;
+  }
+
+  .benchmark-metric {
+    padding: 16px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .benchmark-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  #page-reports .seg-tab {
+    min-height: 100px;
+    padding: 12px;
+  }
+
+  #page-reports .seg-tab strong {
+    font-size: 12px;
+  }
+
+  #page-reports .seg-tab small {
+    font-size: 10px;
+  }
+
+  .security-card {
+    padding: 18px;
+  }
+
+}
+
+
+
+/* END - PREMIUM FITNESS EDITION V3 */

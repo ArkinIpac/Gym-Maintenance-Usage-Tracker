@@ -136,3 +136,130 @@ App.pages.users = (() => {
     onShow: load,
   };
 })();
+// PREMIUM FITNESS V3 - User management presentation
+
+(() => {
+
+  const page = App.pages.users;
+  const originalInit = page.init;
+
+  page.eyebrow = "Identity and access management";
+
+  page.init = function () {
+
+    originalInit.call(this);
+
+    const root = document.querySelector("#page-users");
+
+    root.insertAdjacentHTML("afterbegin", `
+
+      <section class="fitness-section-banner">
+
+        <div>
+
+          <span class="fitness-kicker">
+            IDENTITY & ACCESS MANAGEMENT
+          </span>
+
+          <h2>
+            YOUR TEAM.<br>
+            <span>YOUR SECURITY.</span>
+          </h2>
+
+          <p>
+            Manage staff accounts, assign access levels
+            and maintain control over your facility.
+          </p>
+
+        </div>
+
+        <div class="fitness-banner-symbol">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5">
+
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="m9 12 2 2 4-4"/>
+
+          </svg>
+
+        </div>
+
+      </section>
+
+      <div class="security-summary">
+
+        <article class="security-card">
+
+          <span class="security-card-label">
+            ACCESS CONTROL
+          </span>
+
+          <strong>RBAC</strong>
+
+          <p>Role-based access permissions</p>
+
+        </article>
+
+        <article class="security-card">
+
+          <span class="security-card-label">
+            PASSWORD SECURITY
+          </span>
+
+          <strong>PBKDF2</strong>
+
+          <p>Salted password hashing</p>
+
+        </article>
+
+        <article class="security-card">
+
+          <span class="security-card-label">
+            AVAILABLE ROLES
+          </span>
+
+          <strong>03</strong>
+
+          <p>Admin, Staff and Member</p>
+
+        </article>
+
+      </div>
+
+      <div class="analytics-heading">
+
+        <span class="fitness-kicker">
+          ACCOUNT DIRECTORY
+        </span>
+
+        <h2>Manage your team</h2>
+
+        <p>
+          Register accounts and manage their permissions.
+        </p>
+
+      </div>
+
+    `);
+
+    const accountBody = root.querySelector("#usBody");
+
+    if (accountBody) {
+
+      const accountFolder = accountBody.closest(".folder");
+
+      if (accountFolder) {
+        accountFolder.classList.add("users-directory");
+      }
+    }
+
+    root.querySelectorAll(".card").forEach(card => {
+      card.classList.add("analytics-card");
+    });
+
+  };
+
+})();
